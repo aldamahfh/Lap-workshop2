@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>ورشة عمل مستكشفات المختبر - الثانوية ٣١</title>
+    
+    <!-- استدعاء خطوط عربية واضحة وأنيقة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#1E3A8A',
+                            blueLight: '#1D4ED8',
+                            orange: '#F97316',
+                            orangeDark: '#EA580C',
+                            teal: '#14B8A6',
+                            tealDark: '#0D9488',
+                            cream: '#FDF8F0',
+                            creamDark: '#F5EDE0',
+                            navyLight: '#1c4b6e'
+                        },
+                        wood: { 950: '#1a0f0a', 900: '#261710', 800: '#382218', 700: '#4e3123' },
+                        gold: { 300: '#f3d98b', 400: '#e2bd56', 500: '#c99e32', 600: '#a67c1e', 700: '#7a5912' },
+                        parchment: { light: '#fdf9f0', base: '#f6ebd4', dark: '#e8d6b3', shadow: '#d4be94' }
+                    },
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        serif: ['Amiri', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* الهوية اللونية الأساسية للموقع: كريمي، أزرق، تركواز، وبرتقالي */
+        html, body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #FDF8F0 !important;
+            color: #1e293b;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* إخفاء الصفحات غير النشطة */
+        .page-hidden {
+            display: none !important;
+        }
+
+        /* حاوية الفيديو النظيفة المتجاوبة (16:9) لعرض كامل الفيديو في المنتصف بدون أي إزاحة أو قص */
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #0f172a;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.25);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        /* أنماط كتاب رموز المختبر معزولة بالكامل داخل .lab-book-wrapper */
+        .lab-book-wrapper {
+            background-color: #1f120b;
+            background-image: radial-gradient(circle at 50% 45%, rgba(78, 49, 35, 0.55) 0%, rgba(20, 11, 7, 0.95) 100%),
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 8px);
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: pan-y;
+        }
+        .lab-book-wrapper .paper-texture {
+            background-color: #f7eedc;
+            background-image: radial-gradient(rgba(166, 124, 30, 0.06) 1px, transparent 0),
+                linear-gradient(to bottom, rgba(255, 252, 245, 0.7), rgba(235, 217, 182, 0.45));
+            background-size: 24px 24px, 100% 100%;
+        }
+        .lab-book-wrapper .book-spine-right {
+            background: linear-gradient(to left, rgba(45, 26, 16, 0.35) 0%, rgba(45, 26, 16, 0.14) 4%, rgba(255, 255, 255, 0.3) 8%, rgba(0, 0, 0, 0) 22%);
+        }
+        .lab-book-wrapper .book-spine-left {
+            background: linear-gradient(to right, rgba(45, 26, 16, 0.35) 0%, rgba(45, 26, 16, 0.14) 4%, rgba(255, 255, 255, 0.3) 8%, rgba(0, 0, 0, 0) 22%);
+        }
+        .lab-book-wrapper .book-cover-frame {
+            box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.85), 0 0 0 2px #8c6619, 0 0 0 6px #3b2214, 0 0 0 8px #c99e32, inset 0 0 25px rgba(0, 0, 0, 0.7);
+        }
+        .lab-book-wrapper .pages-stack-right {
+            box-shadow: 4px 0 0 #e6d4b3, 5px 0 0 #bfa77a, 8px 0 0 #e2cfa9, 9px 0 0 #b39a6d, 12px 2px 8px rgba(0,0,0,0.45);
+        }
+        .lab-book-wrapper .pages-stack-left {
+            box-shadow: -4px 0 0 #e6d4b3, -5px 0 0 #bfa77a, -8px 0 0 #e2cfa9, -9px 0 0 #b39a6d, -12px 2px 8px rgba(0,0,0,0.45);
+        }
+        .lab-book-wrapper .book-viewport {
+            perspective: 2200px;
+        }
+        @keyframes flipNextRTL {
+            0% { transform: rotateY(0deg); }
+            50% { transform: rotateY(90deg); }
+            100% { transform: rotateY(180deg); }
+        }
+        @keyframes flipPrevRTL {
+            0% { transform: rotateY(0deg); }
+            50% { transform: rotateY(-90deg); }
+            100% { transform: rotateY(-180deg); }
+        }
+        .lab-book-wrapper .animate-flip-next {
+            transform-origin: right center;
+            animation: flipNextRTL 0.55s cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+        }
+        .lab-book-wrapper .animate-flip-prev {
+            transform-origin: left center;
+            animation: flipPrevRTL 0.55s cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+        }
+        .lab-book-wrapper .gold-ornament-border {
+            border: 1.5px solid rgba(166, 124, 30, 0.45);
+            box-shadow: inset 0 0 0 3px rgba(247, 238, 220, 0.8), inset 0 0 0 4px rgba(166, 124, 30, 0.25);
+        }
+        .lab-book-wrapper .custom-scroll::-webkit-scrollbar { width: 4px; }
+        .lab-book-wrapper .custom-scroll::-webkit-scrollbar-thumb { background: rgba(166, 124, 30, 0.45); border-radius: 10px; }
+        .lab-book-wrapper .gold-text-gradient {
+            background: linear-gradient(135deg, #f3d98b 0%, #c99e32 50%, #f5e2a3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* حركة القلوب الحمراء الصغيرة داخل رسالة شكر المعلمات فقط */
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100%) scale(0.7);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.9;
+            }
+            80% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(-320px) scale(1.15);
+                opacity: 0;
+            }
+        }
+        .floating-heart {
+            position: absolute;
+            bottom: -20px;
+            color: #dc2626;
+            animation: floatHeart linear infinite;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* تنسيقات الطباعة للشهادة */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #certificatePrintArea, #certificatePrintArea * {
+                visibility: visible;
+            }
+            #certificatePrintArea {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-brand-cream text-slate-800">
+
+    <!-- ==================== الترويسة العلوية الثابتة (غير متداخلة مع المحتوى) ==================== -->
+    <header class="w-full bg-gradient-to-l from-brand-blue via-brand-blueLight to-brand-tealDark text-white shadow-xl border-b-4 border-brand-orange">
+        <div class="max-w-6xl mx-auto px-4 py-6 sm:py-8 text-center space-y-3">
+            
+            <!-- اسم المدرسة -->
+            <div class="inline-block px-5 py-1.5 rounded-full bg-white/15 border border-white/30 backdrop-blur-sm text-sm sm:text-base font-extrabold tracking-wide text-amber-200 shadow">
+                الثانوية ٣١
+            </div>
+
+            <!-- العنوان الرئيسي للورشة -->
+            <h1 class="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-white drop-shadow">
+                ورشة عمل مستكشفات المختبر
+            </h1>
+
+            <!-- الشعارات الفرعية -->
+            <p class="text-base sm:text-xl font-bold text-orange-200">
+                رحله في عالم المختبر...بأمان ومعرفة
+            </p>
+            <p class="text-sm sm:text-lg font-semibold text-teal-100">
+                معا نحو جيل علمي واعٍ ومبدع
+            </p>
+
+            <!-- أسماء المنفذة ومديرة المدرسة بدون أي أيقونات بجانبها -->
+            <div class="pt-2 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs sm:text-base font-bold">
+                <div class="px-4 py-2 rounded-2xl bg-brand-blue/70 border border-white/25 text-white shadow-sm">
+                    تنفيذ محضرة المختبر أ. هدى علي الزهراني
+                </div>
+                <div class="px-4 py-2 rounded-2xl bg-brand-tealDark/80 border border-white/25 text-white shadow-sm">
+                    مديرة المدرسة أ. عبير العبادي
+                </div>
+            </div>
+
+            <!-- شريط مواضيع الورشة للعرض فقط (غير مفعلة عند الضغط عليها، بجانب بعضها البعض، مع أيقونات جميلة) -->
+            <div class="pt-4">
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 max-w-5xl mx-auto">
+                    <span class="cursor-default select-none inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-cream text-brand-blue border border-brand-orange/60 text-xs sm:text-sm font-bold shadow-sm">
+                        <span>🪪</span>
+                        <span>بطاقة تعريف الورشة</span>
+                    </span>
+                    <span class="cursor-default select-none inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-cream text-brand-blue border border-brand-orange/60 text-xs sm:text-sm font-bold shadow-sm">
+                        <span>🇸🇦</span>
+                        <span>كلمة عن الوطن والاستبيان القبلي</span>
+                    </span>
+                    <span class="cursor-default select-none inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-cream text-brand-blue border border-brand-orange/60 text-xs sm:text-sm font-bold shadow-sm">
+                        <span>🌟</span>
+                        <span>إنجازات الطالبات</span>
+                    </span>
+                    <span class="cursor-default select-none inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-cream text-brand-blue border border-brand-orange/60 text-xs sm:text-sm font-bold shadow-sm">
+                        <span>🛡️</span>
+                        <span>محاور الورشة والسلامة</span>
+                    </span>
+                    <span class="cursor-default select-none inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-cream text-brand-blue border border-brand-orange/60 text-xs sm:text-sm font-bold shadow-sm">
+                        <span>🔬</span>
+                        <span>أدوات المختبر واستراتيجيات التعلم</span>
+                    </span>
+                    <span class="cursor-default select-none inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-cream text-brand-blue border border-brand-orange/60 text-xs sm:text-sm font-bold shadow-sm">
+                        <span>🎮</span>
+                        <span>lap games</span>
+                    </span>
+                    <span class="cursor-default select-none inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-cream text-brand-blue border border-brand-orange/60 text-xs sm:text-sm font-bold shadow-sm">
+                        <span>💐</span>
+                        <span>كلمة شكر للمعلمات والاستبيان البعدي</span>
+                    </span>
+                    <span class="cursor-default select-none inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-cream text-brand-blue border border-brand-orange/60 text-xs sm:text-sm font-bold shadow-sm">
+                        <span>🎓</span>
+                        <span>شهادة إتمام الورشة</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== حاوية الصفحات الست للورشة ==================== -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-4 py-8 sm:py-10">
+
+        <!-- =====================================================================
+             الصفحة الأولى: بطاقة التعريف + إعلان الورشة + قسم الوطن الأخضر + الاستبيان القبلي
+        ===================================================================== -->
+        <section id="page-1" class="space-y-8">
+            
+            <!-- 1) بطاقة تعريف الورشة -->
+            <div class="bg-white rounded-3xl shadow-lg border-2 border-brand-teal/30 overflow-hidden">
+                <div class="bg-gradient-to-l from-brand-blue to-brand-tealDark px-6 py-4 text-white flex items-center justify-between">
+                    <h2 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2">
+                        <span>🪪</span>
+                        <span>بطاقة تعريف الورشة</span>
+                    </h2>
+                    <span class="px-3 py-1 rounded-full bg-brand-orange text-white text-xs font-bold">بيانات البرنامج</span>
+                </div>
+                <div class="p-5 sm:p-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-2xl bg-brand-cream border border-brand-blue/15">
+                        <div class="text-xs font-bold text-brand-orangeDark mb-1">اسم الورشة</div>
+                        <div class="text-base sm:text-lg font-extrabold text-brand-blue">مستكشفات المختبر</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-brand-cream border border-brand-blue/15">
+                        <div class="text-xs font-bold text-brand-orangeDark mb-1">مدة الورشة</div>
+                        <div class="text-base sm:text-lg font-extrabold text-brand-blue">ساعة</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-brand-cream border border-brand-blue/15">
+                        <div class="text-xs font-bold text-brand-orangeDark mb-1">الفئة المستهدفة</div>
+                        <div class="text-base sm:text-lg font-extrabold text-brand-blue">هيئة التعليم والطلبة وأولياء الأمور</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-brand-cream border border-brand-blue/15">
+                        <div class="text-xs font-bold text-brand-orangeDark mb-1">طريقة التنفيذ</div>
+                        <div class="text-base sm:text-lg font-extrabold text-brand-blue">عن بعد غير متزامن</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-brand-cream border border-brand-blue/15 sm:col-span-2">
+                        <div class="text-xs font-bold text-brand-orangeDark mb-1">أسلوب التنفيذ</div>
+                        <div class="text-sm sm:text-base font-extrabold text-brand-blue">
+                            عرض تفاعلي • أنشطة • نقاش • تطبيق عملي • استبيان قبلي وبعدي
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2) إعلان الورشة في حاوية صغيرة أنيقة -->
+            <div class="max-w-md mx-auto bg-white rounded-3xl shadow-lg border-2 border-brand-orange/40 p-5 text-center space-y-3">
+                <h3 class="text-lg sm:text-xl font-extrabold text-brand-blue flex items-center justify-center gap-2">
+                    <span>📢</span>
+                    <span>إعلان الورشة</span>
+                </h3>
+                <div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-brand-cream shadow-inner">
+                    <img 
+                        src="https://drive.google.com/thumbnail?id=1ONl7lmYAfdVR9Zjx1yaonepzIgby7c7w&sz=w1200" 
+                        alt="إعلان ورشة عمل مستكشفات المختبر"
+                        class="w-full h-auto object-contain max-h-96 mx-auto cursor-pointer hover:scale-[1.02] transition-transform"
+                        onclick="openZoomModal('https://drive.google.com/thumbnail?id=1ONl7lmYAfdVR9Zjx1yaonepzIgby7c7w&sz=w1200', 'إعلان ورشة عمل مستكشفات المختبر')"
+                        onerror="this.src='https://placehold.co/600x800/1E3A8A/FFFFFF?text=إعلان+ورشة+مستكشفات+المختبر'"
+                    >
+                </div>
+                <button onclick="openZoomModal('https://drive.google.com/thumbnail?id=1ONl7lmYAfdVR9Zjx1yaonepzIgby7c7w&sz=w1200', 'إعلان ورشة عمل مستكشفات المختبر')" class="px-4 py-2 rounded-xl bg-brand-teal hover:bg-brand-tealDark text-white text-xs sm:text-sm font-bold shadow transition">
+                    🔍 تكبير إعلان الورشة
+                </button>
+            </div>
+
+            <!-- 3) قسم الوطن باللون الأخضر فقط -->
+            <div class="rounded-3xl bg-gradient-to-b from-emerald-800 via-emerald-700 to-green-900 text-white p-6 sm:p-10 shadow-2xl border-4 border-emerald-400/50 text-center space-y-6">
+                
+                <!-- علم المملكة العربية السعودية الكبير (SVG متقن) -->
+                <div class="max-w-md mx-auto rounded-2xl overflow-hidden shadow-2xl border-2 border-white/40 bg-[#006C35]">
+                    <svg viewBox="0 0 600 400" class="w-full h-auto block" role="img" aria-label="علم المملكة العربية السعودية">
+                        <rect width="600" height="400" fill="#006C35"/>
+                        <!-- كلمة التوحيد -->
+                        <text x="300" y="175" fill="#FFFFFF" font-family="Amiri, serif" font-size="44" font-weight="bold" text-anchor="middle" letter-spacing="1">
+                            لَا إِلٰهَ إِلَّا اللهُ مُحَمَّدٌ رَسُولُ اللهِ
+                        </text>
+                        <!-- السيف العربي -->
+                        <g fill="#FFFFFF" transform="translate(155, 225)">
+                            <path d="M290,14 L25,14 C15,14 8,19 2,24 C10,25 18,24 26,23 L290,23 Z"/>
+                            <rect x="288" y="6" width="6" height="25" rx="2"/>
+                            <rect x="294" y="14" width="24" height="9" rx="3"/>
+                            <circle cx="321" cy="18.5" r="6"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- عبارة الوطن -->
+                <h2 class="text-2xl sm:text-4xl font-black text-amber-200 tracking-wide drop-shadow">
+                    بالغوا في الدفاع عن وطنكم
+                </h2>
+
+                <!-- كلام مختصر عن الوطن -->
+                <p class="max-w-2xl mx-auto text-sm sm:text-lg leading-relaxed text-emerald-50 font-medium bg-black/20 p-5 rounded-2xl border border-white/15">
+                    وطننا المملكة العربية السعودية هو رمز العز والشموخ، وبناء نهضته يبدأ من مقاعد العلم ومختبرات الاكتشاف. بالعلم النافع، والعمل المخلص، والحفاظ على مقدراتنا، نرتقي بوطننا نحو القمم ونصنع مستقبلاً مشرقاً يليق بطموح رؤية ٢٠٣٠.
+                </p>
+
+                <!-- فيديو الوطن داخل حاوية نظيفة مع زري التشغيل/الإيقاف وملء الشاشة فقط -->
+                <div class="max-w-2xl mx-auto space-y-3 pt-2">
+                    <div id="vid-wrap-nation" class="video-wrapper border-2 border-white/40">
+                        <iframe 
+                            id="vid-iframe-nation"
+                            src="https://drive.google.com/file/d/1aheClKUHt1qwjlLZYimie9mmhZr-8XVn/preview" 
+                            allow="autoplay; fullscreen" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button onclick="toggleVideoPlay('vid-iframe-nation', '1aheClKUHt1qwjlLZYimie9mmhZr-8XVn', this)" data-playing="false" class="px-5 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeDark text-white font-extrabold text-xs sm:text-sm shadow-lg transition flex items-center gap-2">
+                            <span>▶️</span>
+                            <span>تشغيل الفيديو</span>
+                        </button>
+                        <button onclick="requestVideoFullscreen('vid-wrap-nation')" class="px-5 py-2.5 rounded-xl bg-white text-emerald-900 hover:bg-emerald-50 font-extrabold text-xs sm:text-sm shadow-lg transition flex items-center gap-2">
+                            <span>⛶</span>
+                            <span>ملء الشاشة</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4) الاستبيان القبلي التفاعلي -->
+            <div class="bg-white rounded-3xl shadow-lg border-2 border-brand-blue/25 overflow-hidden">
+                <div class="bg-brand-blue px-6 py-4 text-white flex items-center justify-between">
+                    <h3 class="text-lg sm:text-2xl font-extrabold flex items-center gap-2">
+                        <span>📝</span>
+                        <span>الاستبيان القبلي (قبل بدء محاور الورشة)</span>
+                    </h3>
+                    <span class="px-3 py-1 rounded-full bg-brand-teal text-white text-xs font-bold">قياس المعرفة المسبقة</span>
+                </div>
+                <form id="preSurveyForm" onsubmit="submitPreSurvey(event)" class="p-5 sm:p-7 space-y-5">
+                    <div class="p-4 rounded-2xl bg-brand-cream border border-slate-200 space-y-2">
+                        <p class="font-bold text-slate-900">1. ما مدى معرفتك المسبقة برموز التحذير الكيميائية (GHS) المستخدمة على عبوات المواد في المختبر؟</p>
+                        <div class="flex flex-wrap gap-4 text-sm font-medium">
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="pre1" value="3" required class="accent-brand-blue w-4 h-4"> معرفة عالية</label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="pre1" value="2" class="accent-brand-blue w-4 h-4"> معرفة متوسطة</label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="pre1" value="1" class="accent-brand-blue w-4 h-4"> معرفة بسيطة</label>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-brand-cream border border-slate-200 space-y-2">
+                        <p class="font-bold text-slate-900">2. هل سبق لكِ الاطلاع على خطوات التصرف الآمن في حالة الطوارئ والانسكابات داخل المختبر؟</p>
+                        <div class="flex flex-wrap gap-4 text-sm font-medium">
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="pre2" value="3" required class="accent-brand-blue w-4 h-4"> نعم، بشكل كامل</label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="pre2" value="2" class="accent-brand-blue w-4 h-4"> إلى حدٍ ما</label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="pre2" value="1" class="accent-brand-blue w-4 h-4"> لا، أرغب في تعلمها</label>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-brand-cream border border-slate-200 space-y-2">
+                        <p class="font-bold text-slate-900">3. ما مدى إلمامك بطريقة التحنيط العلمي وحفظ العينات الحيوية وأدوات المختبر؟</p>
+                        <div class="flex flex-wrap gap-4 text-sm font-medium">
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="pre3" value="3" required class="accent-brand-blue w-4 h-4"> ملمة جيداً</label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="pre3" value="2" class="accent-brand-blue w-4 h-4"> معلومات عامة</label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="pre3" value="1" class="accent-brand-blue w-4 h-4"> مبتدئة</label>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+                        <button type="submit" class="px-6 py-3 rounded-2xl bg-brand-orange hover:bg-brand-orangeDark text-white font-extrabold shadow-lg transition">
+                            حفظ إجابات الاستبيان القبلي
+                        </button>
+                        <div id="preSurveyResult" class="hidden px-4 py-2.5 rounded-xl bg-teal-50 border border-brand-teal text-brand-tealDark font-bold text-sm">
+                            ✅ تم تسجيل إجاباتك في الاستبيان القبلي بنجاح!
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             الصفحة الثانية: إنجازات طالبات الثانوية ٣١ (8 فيديوهات + صورة فصفصة الرموز)
+        ===================================================================== -->
+        <section id="page-2" class="page-hidden space-y-8">
+            <div class="text-center space-y-2">
+                <span class="px-4 py-1 rounded-full bg-brand-orange/15 text-brand-orangeDark font-extrabold text-sm">إبداعات علمية</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-brand-blue">إنجازات طالبات الثانوية ٣١</h2>
+                <p class="text-sm sm:text-base text-slate-600 font-medium">مشاريع وعروض علمية متميزة من إعداد طالباتنا المبدعات</p>
+            </div>
+
+            <!-- قائمة الفيديوهات الثمانية تحت بعضها -->
+            <div id="studentVideosContainer" class="space-y-8 max-w-2xl mx-auto">
+                <!-- تُولّد برمجياً لضمان نظافة ودقة حاوية كل فيديو -->
+            </div>
+
+            <!-- صورة فصفصة الرموز الكيميائية بنفس مقاس حاوية الفيديوهات مع تفعيل زر التكبير -->
+            <div class="max-w-2xl mx-auto bg-white rounded-3xl shadow-lg border-2 border-brand-teal/40 p-5 sm:p-6 space-y-4">
+                <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-brand-cream border border-slate-200 flex items-center justify-center">
+                    <img 
+                        src="https://drive.google.com/thumbnail?id=1ws4OVEoDMGQ5ZiUblYl2KWOGDPxMh82g&sz=w1200" 
+                        alt="فصفصة الرموز الكيميائية - بإشراف معلمة الكيمياء مي التركي"
+                        class="w-full h-full object-contain cursor-pointer"
+                        onclick="openZoomModal('https://drive.google.com/thumbnail?id=1ws4OVEoDMGQ5ZiUblYl2KWOGDPxMh82g&sz=w1200', 'فصفصة الرموز الكيميائية - بإشراف معلمة الكيمياء مي التركي')"
+                        onerror="this.src='https://placehold.co/800x450/0D9488/FFFFFF?text=فصفصة+الرموز+الكيميائية'"
+                    >
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-brand-cream p-4 rounded-2xl border border-brand-teal/20">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-brand-blue">فصفصة الرموز الكيميائية</h3>
+                        <p class="text-sm sm:text-base font-bold text-brand-tealDark">بإشراف معلمة الكيمياء مي التركي</p>
+                    </div>
+                    <button onclick="openZoomModal('https://drive.google.com/thumbnail?id=1ws4OVEoDMGQ5ZiUblYl2KWOGDPxMh82g&sz=w1200', 'فصفصة الرموز الكيميائية - بإشراف معلمة الكيمياء مي التركي')" class="px-5 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueLight text-white font-extrabold text-xs sm:text-sm shadow transition flex items-center justify-center gap-2">
+                        <span>🔍</span>
+                        <span>تكبير الصورة</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             الصفحة الثالثة: الأهداف + نواتج التعلم + المحاور الـ 4 + السلامة + المواد الكيميائية + الكتاب التفاعلي للرموز + الطوارئ
+        ===================================================================== -->
+        <section id="page-3" class="page-hidden space-y-8">
+            
+            <!-- 1) الأهداف التفصيلية ونواتج التعلم -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- الأهداف التفصيلية -->
+                <div class="bg-white rounded-3xl shadow-lg border-2 border-brand-orange/35 overflow-hidden">
+                    <div class="bg-brand-orange px-6 py-4 text-white">
+                        <h2 class="text-xl font-extrabold flex items-center gap-2">
+                            <span>🎯</span>
+                            <span>الأهداف التفصيلية للورشة</span>
+                        </h2>
+                    </div>
+                    <ul class="p-6 space-y-3 text-sm sm:text-base font-medium text-slate-800 list-disc pr-6 marker:text-brand-orange">
+                        <li>التعرف على المختبر المدرسي وأهميته ومرافقه.</li>
+                        <li>فهم دور المختبر في تبسيط المفاهيم والتجارب العلمية.</li>
+                        <li>اكتساب مهارات الأمن والسلامة في المختبر.</li>
+                        <li>التعرف على التحنيط والحفظ العلمي للكائنات الحية.</li>
+                        <li>التعامل الصحيح مع المواد الكيميائية ورموز التحذير.</li>
+                        <li>تنمية مهارات الملاحظة والاستكشاف العلمي.</li>
+                    </ul>
+                </div>
+
+                <!-- نواتج التعلم -->
+                <div class="bg-white rounded-3xl shadow-lg border-2 border-brand-teal/35 overflow-hidden">
+                    <div class="bg-brand-tealDark px-6 py-4 text-white">
+                        <h2 class="text-xl font-extrabold flex items-center gap-2">
+                            <span>📖</span>
+                            <span>نواتج التعلم</span>
+                        </h2>
+                    </div>
+                    <ul class="p-6 space-y-3 text-sm sm:text-base font-medium text-slate-800 list-disc pr-6 marker:text-brand-teal">
+                        <li>توضح الطالبة أهمية المختبر واستخداماته.</li>
+                        <li>تطبق قواعد السلامة في المختبر بدقة.</li>
+                        <li>تتعرف على العينات المحفوظة وأهميتها التعليمية.</li>
+                        <li>تفسر رموز التحذير الكيميائية العالمية (GHS).</li>
+                        <li>تتعامل مع المواد الكيميائية بطريقة آمنة.</li>
+                        <li>تطور مهارات الملاحظة والتفكير العلمي الناقد.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 2) محاور الورشة الأربعة بالتفصيل مع نشاط تفاعلي بعد كل محور -->
+            <div class="space-y-6">
+                <div class="text-center">
+                    <h2 class="text-2xl sm:text-3xl font-black text-brand-blue">محاور الورشة التدريبية</h2>
+                    <p class="text-sm text-slate-600 font-bold">اقرئي كل محور بعناية ثم أجيبي عن النشاط التفاعلي المرفق</p>
+                </div>
+
+                <!-- المحور 1 -->
+                <div class="bg-white rounded-3xl shadow-md border-2 border-brand-blue/20 p-5 sm:p-7 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-12 h-12 rounded-2xl bg-brand-blue text-white flex items-center justify-center text-2xl shadow">🔬</span>
+                        <div>
+                            <span class="text-xs font-extrabold text-brand-orangeDark">المحور الأول</span>
+                            <h3 class="text-xl font-extrabold text-brand-blue">أهمية المختبر والتعريف بالمحتوى</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                        يُعد المختبر المدرسي القلب النابض لتدريس العلوم؛ فهو البيئة العملية التي تتحول فيها القوانين والنظريات المجردة إلى مشاهدات حسية وتجارب واقعية. يضم المختبر مناطق مخصصة للتجارب الكيميائية، والفيزيائية، والبيولوجية، بالإضافة إلى خزائن حفظ المواد، ومغاسل الطوارئ، وأدوات القياس الدقيقة التي تنمي لدى الطالبة مهارات البحث والاستقصاء.
+                    </p>
+                    <div class="p-4 rounded-2xl bg-brand-cream border border-brand-teal/30 space-y-2.5" id="quiz-axis-1">
+                        <div class="font-extrabold text-brand-blue text-sm sm:text-base">💡 نشاط تفاعلي (المحور 1): ما الدور الأساسي للمختبر المدرسي؟</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+                            <button onclick="checkAxisQuiz('quiz-axis-1', true, this)" class="p-3 rounded-xl bg-white border border-slate-300 hover:border-brand-blue text-right font-bold transition">تحويل المفاهيم النظرية إلى تجارب عملية وملاحظة علمية</button>
+                            <button onclick="checkAxisQuiz('quiz-axis-1', false, this)" class="p-3 rounded-xl bg-white border border-slate-300 hover:border-brand-blue text-right font-bold transition">حفظ الكتب المدرسية والملفات الإدارية فقط</button>
+                        </div>
+                        <div class="quiz-feedback hidden text-xs sm:text-sm font-extrabold pt-1"></div>
+                    </div>
+                </div>
+
+                <!-- المحور 2 + أمثلة من مختبرنا -->
+                <div class="bg-white rounded-3xl shadow-md border-2 border-brand-teal/25 p-5 sm:p-7 space-y-5">
+                    <div class="flex items-center gap-3">
+                        <span class="w-12 h-12 rounded-2xl bg-brand-tealDark text-white flex items-center justify-center text-2xl shadow">🏺</span>
+                        <div>
+                            <span class="text-xs font-extrabold text-brand-orangeDark">المحور الثاني</span>
+                            <h3 class="text-xl font-extrabold text-brand-blue">التحنيط والحفظ للكائنات الحية</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                        التحنيط والحفظ العلمي هو عملية معالجة الكائنات الحية أو أجزائها باستخدام مواد حافظة علمية معتمدة (مثل الإيثانول أو الفورمالين المخفف ضمن ضوابط السلامة) لمنع تحلل الأنسجة والحفاظ على شكلها التشريحي لفترات طويلة، مما يتيح للطالبات دراسة التنوع الحيوي والتشريح الداخلي بدقة ووضوح.
+                    </p>
+
+                    <!-- أمثلة من مختبرنا (الصور الثلاث) -->
+                    <div class="space-y-3 bg-brand-cream p-4 rounded-2xl border border-brand-teal/30">
+                        <h4 class="text-base sm:text-lg font-extrabold text-brand-tealDark flex items-center gap-2">
+                            <span>📸</span>
+                            <span>أمثلة من مختبرنا (عينات محفوظة ومحنطة):</span>
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="bg-white p-2.5 rounded-2xl shadow-sm border border-slate-200 flex flex-col gap-2">
+                                <img src="https://drive.google.com/thumbnail?id=1sfTAGb86tos4y4IDXbUMGpcDkZS1NYLi&sz=w1200" alt="عينة تحنيط 1" class="w-full h-44 object-cover rounded-xl cursor-pointer" onclick="openZoomModal(this.src, 'أمثلة التحنيط من مختبر الثانوية ٣١ - عينة 1')" onerror="this.src='https://placehold.co/400x300/14B8A6/FFFFFF?text=عينة+تحنيط+1'">
+                                <button onclick="openZoomModal('https://drive.google.com/thumbnail?id=1sfTAGb86tos4y4IDXbUMGpcDkZS1NYLi&sz=w1200', 'أمثلة التحنيط من مختبر الثانوية ٣١ - عينة 1')" class="w-full py-1.5 rounded-lg bg-brand-blue text-white text-xs font-bold">🔍 تكبير</button>
+                            </div>
+                            <div class="bg-white p-2.5 rounded-2xl shadow-sm border border-slate-200 flex flex-col gap-2">
+                                <img src="https://drive.google.com/thumbnail?id=1EG2yCgH539tRTRMj2Y_QXwOpbNbtV4qO&sz=w1200" alt="عينة تحنيط 2" class="w-full h-44 object-cover rounded-xl cursor-pointer" onclick="openZoomModal(this.src, 'أمثلة التحنيط من مختبر الثانوية ٣١ - عينة 2')" onerror="this.src='https://placehold.co/400x300/14B8A6/FFFFFF?text=عينة+تحنيط+2'">
+                                <button onclick="openZoomModal('https://drive.google.com/thumbnail?id=1EG2yCgH539tRTRMj2Y_QXwOpbNbtV4qO&sz=w1200', 'أمثلة التحنيط من مختبر الثانوية ٣١ - عينة 2')" class="w-full py-1.5 rounded-lg bg-brand-blue text-white text-xs font-bold">🔍 تكبير</button>
+                            </div>
+                            <div class="bg-white p-2.5 rounded-2xl shadow-sm border border-slate-200 flex flex-col gap-2">
+                                <img src="https://drive.google.com/thumbnail?id=1g2i9CF6eAyLJU1Be-WLT7GvsbigwfUVX&sz=w1200" alt="عينة تحنيط 3" class="w-full h-44 object-cover rounded-xl cursor-pointer" onclick="openZoomModal(this.src, 'أمثلة التحنيط من مختبر الثانوية ٣١ - عينة 3')" onerror="this.src='https://placehold.co/400x300/14B8A6/FFFFFF?text=عينة+تحنيط+3'">
+                                <button onclick="openZoomModal('https://drive.google.com/thumbnail?id=1g2i9CF6eAyLJU1Be-WLT7GvsbigwfUVX&sz=w1200', 'أمثلة التحنيط من مختبر الثانوية ٣١ - عينة 3')" class="w-full py-1.5 rounded-lg bg-brand-blue text-white text-xs font-bold">🔍 تكبير</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-brand-cream border border-brand-teal/30 space-y-2.5" id="quiz-axis-2">
+                        <div class="font-extrabold text-brand-blue text-sm sm:text-base">💡 نشاط تفاعلي (المحور 2): ما الهدف العلمي من حفظ العينات الحيوية في المختبر؟</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+                            <button onclick="checkAxisQuiz('quiz-axis-2', false, this)" class="p-3 rounded-xl bg-white border border-slate-300 hover:border-brand-blue text-right font-bold transition">تغيير لون الكائن الحي إلى ألوان صناعية</button>
+                            <button onclick="checkAxisQuiz('quiz-axis-2', true, this)" class="p-3 rounded-xl bg-white border border-slate-300 hover:border-brand-blue text-right font-bold transition">منع التحلل والحفاظ على الشكل التشريحي للدراسة العلمية</button>
+                        </div>
+                        <div class="quiz-feedback hidden text-xs sm:text-sm font-extrabold pt-1"></div>
+                    </div>
+                </div>
+
+                <!-- المحور 3 + تفاصيل الأمن والسلامة + نشاط + فيديو -->
+                <div class="bg-white rounded-3xl shadow-md border-2 border-brand-orange/25 p-5 sm:p-7 space-y-5">
+                    <div class="flex items-center gap-3">
+                        <span class="w-12 h-12 rounded-2xl bg-brand-orange text-white flex items-center justify-center text-2xl shadow">🥽</span>
+                        <div>
+                            <span class="text-xs font-extrabold text-brand-orangeDark">المحور الثالث</span>
+                            <h3 class="text-xl font-extrabold text-brand-blue">الأمن والسلامة في المختبر</h3>
+                        </div>
+                    </div>
+                    <div class="text-sm sm:text-base text-slate-700 leading-relaxed space-y-2">
+                        <p>
+                            يشمل الأمن والسلامة في المختبر مجموعة الإجراءات الوقائية ومعدات الحماية الشخصية (PPE) التي تحمي الطالبة والمعلمة من المخاطر الكيميائية والفيزيائية والبيولوجية:
+                        </p>
+                        <ul class="list-disc pr-6 space-y-1 marker:text-brand-orange font-medium">
+                            <li><strong>معدات الوقاية الشخصية:</strong> ارتداء المعطف المختبري (البالطو) مغلق الأزرار، نظارات السلامة، القفازات المناسبة، والأحذية المغلقة.</li>
+                            <li><strong>التهوية وسحب الأبخرة:</strong> إجراء التجارب ذات الأبخرة المتصاعدة داخل خزانة سحب الأبخرة (Fume Hood).</li>
+                            <li><strong>تجهيزات الطوارئ:</strong> التأكد من جاهزية دش الطوارئ، مغسلة العيون، طفايات الحريق، وبطانية الحريق وحقيبة الإسعافات الأولية.</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-brand-cream border border-brand-orange/30 space-y-2.5" id="quiz-axis-3">
+                        <div class="font-extrabold text-brand-blue text-sm sm:text-base">💡 نشاط تفاعلي (المحور 3): أيٌّ مما يلي يُعد من معدات الوقاية الشخصية الإلزامية داخل المختبر؟</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+                            <button onclick="checkAxisQuiz('quiz-axis-3', true, this)" class="p-3 rounded-xl bg-white border border-slate-300 hover:border-brand-blue text-right font-bold transition">نظارات السلامة والمعطف المختبري والقفازات</button>
+                            <button onclick="checkAxisQuiz('quiz-axis-3', false, this)" class="p-3 rounded-xl bg-white border border-slate-300 hover:border-brand-blue text-right font-bold transition">ارتداء الصنادل المفتوحة وترك الشعر منسدلاً</button>
+                        </div>
+                        <div class="quiz-feedback hidden text-xs sm:text-sm font-extrabold pt-1"></div>
+                    </div>
+
+                    <!-- فيديو الأمن والسلامة بنفس مواصفات الحاويات النظيفة -->
+                    <div class="max-w-2xl mx-auto space-y-3 pt-2">
+                        <div id="vid-wrap-safety" class="video-wrapper border-2 border-brand-orange/40">
+                            <iframe 
+                                id="vid-iframe-safety"
+                                src="https://drive.google.com/file/d/1G5ZQ2qjYj9K1jx5_7sWv1fHFXxy_7B9z/preview" 
+                                allow="autoplay; fullscreen" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-center gap-3">
+                            <button onclick="toggleVideoPlay('vid-iframe-safety', '1G5ZQ2qjYj9K1jx5_7sWv1fHFXxy_7B9z', this)" data-playing="false" class="px-5 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeDark text-white font-extrabold text-xs sm:text-sm shadow transition flex items-center gap-2">
+                                <span>▶️</span>
+                                <span>تشغيل الفيديو</span>
+                            </button>
+                            <button onclick="requestVideoFullscreen('vid-wrap-safety')" class="px-5 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueLight text-white font-extrabold text-xs sm:text-sm shadow transition flex items-center gap-2">
+                                <span>⛶</span>
+                                <span>ملء الشاشة</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المحور 4 + التعامل مع المواد الكيميائية بالتفصيل + نشاط -->
+                <div class="bg-white rounded-3xl shadow-md border-2 border-brand-blue/20 p-5 sm:p-7 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-12 h-12 rounded-2xl bg-brand-blueLight text-white flex items-center justify-center text-2xl shadow">⚗️</span>
+                        <div>
+                            <span class="text-xs font-extrabold text-brand-orangeDark">المحور الرابع</span>
+                            <h3 class="text-xl font-extrabold text-brand-blue">التعامل مع المواد الكيميائية بالتفصيل</h3>
+                        </div>
+                    </div>
+                    <div class="text-sm sm:text-base text-slate-700 leading-relaxed space-y-2">
+                        <p>
+                            يتطلب التعامل مع المواد الكيميائية وعياً دقيقاً بخصائص كل مادة وقراءة ملصق التعريف وصحيفة بيانات السلامة (SDS) قبل الاستخدام:
+                        </p>
+                        <ul class="list-disc pr-6 space-y-1 marker:text-brand-blue font-medium">
+                            <li><strong>قاعدة التخفيف الذهبية:</strong> عند تخفيف الأحماض المركزة، يُضاف الحمض إلى الماء ببطء مع التحريك المستمر، ولا يُضاف الماء إلى الحمض أبداً لتجنب الفوران الحراري.</li>
+                            <li><strong>التخزين المفصول:</strong> فصل المواد المؤكسدة عن المواد القابلة للاشتعال، وحفظ الأحماض بعيداً عن القواعد.</li>
+                            <li><strong>عدم إعادة الفائض:</strong> عدم إرجاع الكميات المتبقية من المواد الكيميائية إلى العبوة الأصلية منعاً للتلوث.</li>
+                            <li><strong>التخلص الآمن:</strong> تجميع النفايات الكيميائية في حاويات مخصصة وموسومة وعدم سكبها في مجاري الصرف.</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-brand-cream border border-brand-blue/30 space-y-2.5" id="quiz-axis-4">
+                        <div class="font-extrabold text-brand-blue text-sm sm:text-base">💡 نشاط تفاعلي (المحور 4): ما الطريقة الصحيحة عند تخفيف حمض مركز بالماء؟</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+                            <button onclick="checkAxisQuiz('quiz-axis-4', true, this)" class="p-3 rounded-xl bg-white border border-slate-300 hover:border-brand-blue text-right font-bold transition">إضافة الحمض إلى الماء ببطء وحذر</button>
+                            <button onclick="checkAxisQuiz('quiz-axis-4', false, this)" class="p-3 rounded-xl bg-white border border-slate-300 hover:border-brand-blue text-right font-bold transition">سكب الماء دفعة واحدة فوق الحمض المركز</button>
+                        </div>
+                        <div class="quiz-feedback hidden text-xs sm:text-sm font-extrabold pt-1"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3) كتاب رموز التحذير الكيميائية التفاعلي (رموز المختبر - 27 رمزاً) في مكانه الصحيح -->
+            <div class="bg-white rounded-3xl shadow-xl border-2 border-brand-orange p-4 sm:p-6 space-y-4">
+                <div class="text-center space-y-1">
+                    <h3 class="text-xl sm:text-3xl font-black text-brand-blue">رموز التحذير الكيميائية والسلامة (الكتاب التفاعلي)</h3>
+                    <p class="text-xs sm:text-sm font-bold text-slate-600">تصفحي صفحات الكتاب أو اسحبيها يميناً ويساراً للتعرف على جميع الرموز الـ 27 ودلالاتها</p>
+                </div>
+
+                <div class="lab-book-wrapper rounded-2xl p-3 sm:p-5 text-wood-900 shadow-2xl border-2 border-amber-700/50">
+                    <!-- رأس الكتاب التفاعلي -->
+                    <div class="w-full flex flex-wrap items-center justify-between gap-2 pb-3 mb-2 border-b border-gold-500/30">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-gold-400 to-gold-700 p-0.5 shadow flex items-center justify-center">
+                                <div class="w-full h-full rounded-full bg-wood-900 flex items-center justify-center text-gold-300 text-xs">📖</div>
+                            </div>
+                            <span class="text-sm sm:text-lg font-extrabold gold-text-gradient">موسوعة رموز المختبر (27 رمزاً)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="bookGoToPage(0)" class="px-3 py-1.5 rounded-lg bg-wood-800 hover:bg-wood-700 border border-gold-500/50 text-gold-300 text-xs font-bold transition">الغلاف</button>
+                            <button type="button" onclick="toggleBookIndexModal()" class="px-3 py-1.5 rounded-lg bg-gradient-to-b from-gold-400 to-gold-600 text-wood-950 text-xs font-extrabold shadow transition">فهرس الرموز (27)</button>
+                        </div>
+                    </div>
+
+                    <!-- جسم الكتاب ثلاثي الأبعاد -->
+                    <div class="w-full flex items-center justify-center my-2 relative book-viewport">
+                        <div id="bookContainer" class="relative w-full h-[460px] sm:h-[510px] bg-wood-800 rounded-2xl p-2 sm:p-3 book-cover-frame flex items-stretch justify-center cursor-grab active:cursor-grabbing">
+                            <div class="relative w-full h-full grid grid-cols-2 rounded-xl overflow-visible">
+                                <section id="bookRightPage" class="relative h-full paper-texture rounded-r-xl pages-stack-right p-2.5 sm:p-5 flex flex-col justify-between overflow-hidden border-l border-wood-900/20">
+                                    <div class="pointer-events-none absolute inset-0 book-spine-right z-10"></div>
+                                    <div class="pointer-events-none absolute inset-1.5 sm:inset-2.5 rounded-lg gold-ornament-border z-10"></div>
+                                    <div id="bookRightPageContent" class="relative z-20 h-full flex flex-col items-center justify-between py-1"></div>
+                                </section>
+                                <div class="pointer-events-none absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-4 z-30 flex justify-center">
+                                    <div class="w-[2px] h-full bg-wood-950/40"></div>
+                                </div>
+                                <section id="bookLeftPage" class="relative h-full paper-texture rounded-l-xl pages-stack-left p-2.5 sm:p-5 flex flex-col justify-between overflow-hidden">
+                                    <div class="pointer-events-none absolute inset-0 book-spine-left z-10"></div>
+                                    <div class="pointer-events-none absolute inset-1.5 sm:inset-2.5 rounded-lg gold-ornament-border z-10"></div>
+                                    <div id="bookLeftPageContent" class="relative z-20 h-full flex flex-col justify-between py-1"></div>
+                                </section>
+                                <div id="bookFlippingLeaf" class="hidden pointer-events-none absolute top-0 bottom-0 w-1/2 paper-texture rounded-xl z-40 border border-gold-600/30 shadow-2xl"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- شريط التحكم بصفحات الكتاب -->
+                    <div class="w-full flex items-center justify-between gap-2 pt-3 mt-2 border-t border-gold-500/30">
+                        <button type="button" id="bookPrevBtn" onclick="bookPrevPage()" class="px-3.5 py-2 rounded-xl bg-wood-800 hover:bg-wood-700 disabled:opacity-40 border border-gold-500/60 text-gold-300 font-bold text-xs sm:text-sm transition">→ الصفحة السابقة</button>
+                        <div class="px-3.5 py-1.5 rounded-full bg-wood-900/90 border border-gold-500/40 text-parchment-base text-xs sm:text-sm font-bold">
+                            <span id="bookPageIndicator" class="text-gold-400">الغلاف</span>
+                        </div>
+                        <button type="button" id="bookNextBtn" onclick="bookNextPage()" class="px-3.5 py-2 rounded-xl bg-gradient-to-b from-gold-400 to-gold-600 disabled:opacity-40 text-wood-950 font-extrabold text-xs sm:text-sm shadow transition">الصفحة التالية ←</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4) قواعد السلامة في المختبر والعمل في حالة الطوارئ بالتفصيل -->
+            <div class="bg-white rounded-3xl shadow-lg border-2 border-red-200 overflow-hidden">
+                <div class="bg-gradient-to-l from-red-800 to-brand-orange px-6 py-4 text-white">
+                    <h3 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2">
+                        <span>🚨</span>
+                        <span>قواعد السلامة في المختبر والعمل في حالة الطوارئ بالتفصيل</span>
+                    </h3>
+                </div>
+                <div class="p-5 sm:p-7 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- قواعد السلامة العامة -->
+                    <div class="p-5 rounded-2xl bg-brand-cream border border-slate-200 space-y-3">
+                        <h4 class="text-lg font-extrabold text-brand-blue border-b border-slate-300 pb-2">أولاً: قواعد السلامة الوقائية في المختبر</h4>
+                        <ul class="space-y-2 text-sm sm:text-base text-slate-800 list-disc pr-5 marker:text-brand-blue">
+                            <li>عدم دخول المختبر أو إجراء أي تجربة إلا بوجود المعلمة أو محضرة المختبر.</li>
+                            <li>ارتداء المعطف المختبري، والقفازات، ونظارات السلامة، وربط الشعر الطويل.</li>
+                            <li>يُمنع منعاً باتاً الأكل أو الشرب أو مضغ العلكة داخل المختبر.</li>
+                            <li>عدم لمس أو تذوق أو استنشاق أي مادة كيميائية بشكل مباشر.</li>
+                            <li>الحفاظ على نظافة وترتيب طاولة العمل وإبعاد الحقائب عن الممرات.</li>
+                            <li>فحص الأدوات الزجاجية قبل التسخين والتأكد من خلوها من الشروخ.</li>
+                            <li>غسل اليدين جيداً بالماء والصابون قبل مغادرة المختبر.</li>
+                        </ul>
+                    </div>
+
+                    <!-- خطة العمل في حالة الطوارئ -->
+                    <div class="p-5 rounded-2xl bg-red-50/70 border border-red-200 space-y-3">
+                        <h4 class="text-lg font-extrabold text-red-800 border-b border-red-200 pb-2">ثانياً: خطة العمل في حالة الطوارئ</h4>
+                        <ul class="space-y-2 text-sm sm:text-base text-slate-800 list-disc pr-5 marker:text-red-700">
+                            <li><strong>الحفاظ على الهدوء:</strong> عدم الذعر وإبلاغ المعلمة أو محضرة المختبر فوراً.</li>
+                            <li><strong>ملامسة العين أو الجلد لمادة كيميائية:</strong> التوجه فوراً لمغسلة العيون أو دش الطوارئ وغسل المنطقة بالماء الجاري لمدة 15 دقيقة على الأقل.</li>
+                            <li><strong>اندلاع حريق بسيط:</strong> فصل مصدر الغاز والكهرباء، واستخدام طفاية الحريق المناسبة أو بطانية الحريق لإخماد اللهب.</li>
+                            <li><strong>انسكاب المواد الكيميائية:</strong> إخلاء المنطقة القريبة وتطويق الانسكاب بالمواد الماصة المخصصة تحت إشراف المختص.</li>
+                            <li><strong>كسر الزجاج:</strong> عدم التقاط الشظايا باليد المجردة واستخدام المكنسة والجاروف ووضعها في حاوية الزجاج المكسور.</li>
+                            <li><strong>الإخلاء العام:</strong> التوجه بهدوء عبر أقرب مخرج طوارئ إلى نقطة التجمع المعتمدة.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             الصفحة الرابعة: أدوات المختبر + تجارب من مختبرنا + استراتيجيات التعلم
+        ===================================================================== -->
+        <section id="page-4" class="page-hidden space-y-10">
+            
+            <!-- 1) بطاقات أدوات المختبر (7 أدوات) -->
+            <div class="space-y-5">
+                <div class="text-center space-y-1">
+                    <span class="px-4 py-1 rounded-full bg-brand-blue/10 text-brand-blue font-extrabold text-sm">التجهيزات العلمية</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-brand-blue">أدوات المختبر وتصنيفاتها</h2>
+                </div>
+
+                <div id="labToolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- تُولّد برمجياً -->
+                </div>
+            </div>
+
+            <!-- 2) تجارب وأدوات من مختبر الثانوية ٣١ (معرض الصور التسع) -->
+            <div class="bg-white rounded-3xl shadow-lg border-2 border-brand-teal/30 p-5 sm:p-7 space-y-5">
+                <div class="text-center space-y-1">
+                    <h3 class="text-xl sm:text-3xl font-black text-brand-tealDark">تجارب وأدوات من مختبر الثانوية ٣١</h3>
+                    <p class="text-xs sm:text-sm font-bold text-slate-600">اضغطي على أي صورة لمعاينتها وتكبيرها بوضوح</p>
+                </div>
+
+                <div id="labGalleryGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+                    <!-- تُولّد برمجياً -->
+                </div>
+            </div>
+
+            <!-- 3) استراتيجيات التعلم في المختبر (بطاقات تفاعلية تُفتح تفاصيلها وأمثلتها عند الضغط عليها) -->
+            <div class="space-y-5">
+                <div class="text-center space-y-1">
+                    <span class="px-4 py-1 rounded-full bg-brand-orange/15 text-brand-orangeDark font-extrabold text-sm">طرائق التدريس الحديثة</span>
+                    <h3 class="text-2xl sm:text-3xl font-black text-brand-blue">استراتيجيات التعلم في المختبر</h3>
+                    <p class="text-xs sm:text-sm font-bold text-slate-600">اضغطي على كل بطاقة لعرض آلية التطبيق ومثال عملي داخل المختبر</p>
+                </div>
+
+                <div id="strategiesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- تُولّد برمجياً -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             الصفحة الخامسة: Lap Games + مرشد المختبر الافتراضي + رسالة الشكر + الاستبيان البعدي
+        ===================================================================== -->
+        <section id="page-5" class="page-hidden space-y-10">
+
+            <!-- 1) 3 ألعاب ذكاء وتحدي تحت بعضها (مؤقت 30 ثانية، نقاط حية، مؤثرات صوتية) -->
+            <div class="space-y-6">
+                <div class="text-center space-y-1">
+                    <span class="px-4 py-1 rounded-full bg-brand-orange/15 text-brand-orangeDark font-extrabold text-sm">التعلم باللعب والتحدي</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-brand-blue">Lap Games — تحديات المختبر الذكية</h2>
+                    <p class="text-xs sm:text-sm font-bold text-slate-600">اختبري سرعتك ودقتك العلمية في 30 ثانية لكل تحدٍ!</p>
+                </div>
+
+                <div id="gamesContainer" class="space-y-6 max-w-3xl mx-auto">
+                    <!-- تُولّد الألعاب الثلاث برمجياً -->
+                </div>
+            </div>
+
+            <!-- 2) مرشد المختبر الافتراضي (كحلي فاتح وتركواز - يعمل فوراً بدون أي مفتاح API) -->
+            <div class="max-w-3xl mx-auto rounded-3xl bg-gradient-to-br from-brand-navyLight via-[#185a7d] to-brand-tealDark text-white p-5 sm:p-7 shadow-2xl border-2 border-cyan-300/40 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/20 pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-11 h-11 rounded-2xl bg-cyan-400/20 border border-cyan-300/50 flex items-center justify-center text-2xl">🤖</span>
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-black text-cyan-200">مرشد المختبر الافتراضي</h3>
+                            <p class="text-xs text-cyan-100/90">اسألي أي سؤال علمي، عن السلامة، الأدوات، أو التجارب وسأجيبك فوراً</p>
+                        </div>
+                    </div>
+                    <button onclick="clearMentorChat()" class="px-3.5 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold shadow transition flex items-center gap-1">
+                        <span>🗑️</span>
+                        <span>مسح المحادثة</span>
+                    </button>
+                </div>
+
+                <!-- أزرار الأسئلة السريعة -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="askQuickQuestion('ما هي قواعد السلامة الأساسية في المختبر؟')" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold transition">قواعد السلامة؟</button>
+                    <button onclick="askQuickQuestion('كيف نتصرف عند انسكاب حمض في المختبر؟')" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold transition">انسكاب حمض؟</button>
+                    <button onclick="askQuickQuestion('ما هو التحنيط العلمي؟')" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold transition">التحنيط العلمي؟</button>
+                    <button onclick="askQuickQuestion('ما هي أهم الأدوات الزجاجية في المختبر؟')" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold transition">الأدوات الزجاجية؟</button>
+                </div>
+
+                <!-- منطقة عرض المحادثة -->
+                <div id="mentorChatBox" class="h-64 overflow-y-auto rounded-2xl bg-slate-950/35 border border-cyan-300/25 p-4 space-y-3 text-sm">
+                    <div class="p-3 rounded-2xl bg-teal-900/80 border border-cyan-400/30 text-cyan-50 leading-relaxed">
+                        أهلاً بكِ في <strong>مرشد المختبر الافتراضي</strong> لورشة مستكشفات المختبر! يسعدني الإجابة عن تحيتك أو أي استفسار في الكيمياء، الفيزياء، الأحياء، قواعد السلامة، أو أدوات المختبر.
+                    </div>
+                </div>
+
+                <!-- حقل الإدخال وزر الإرسال -->
+                <form onsubmit="handleMentorSubmit(event)" class="flex items-center gap-2">
+                    <input 
+                        id="mentorInput" 
+                        type="text" 
+                        placeholder="اكتبي سؤالك هنا..." 
+                        class="flex-1 px-4 py-3 rounded-2xl bg-white text-slate-900 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange"
+                        required
+                    >
+                    <button type="submit" class="px-5 py-3 rounded-2xl bg-brand-orange hover:bg-brand-orangeDark text-white font-extrabold text-sm shadow-lg transition">
+                        إرسال
+                    </button>
+                </form>
+            </div>
+
+            <!-- 3) رسالة شكر وعرفان للمعلمات (خلفية وردية وإطار أحمر وداخلها كريمي مع قلوب حمراء صغيرة متحركة) -->
+            <div class="max-w-3xl mx-auto rounded-3xl bg-pink-100 border-4 border-red-600 p-4 sm:p-6 shadow-xl">
+                <div id="teacherThanksBox" class="relative overflow-hidden rounded-2xl bg-brand-cream border-2 border-red-300 p-6 sm:p-8 text-center shadow-inner">
+                    <!-- حاوية القلوب الحمراء الصغيرة المتحركة داخل هذا الجزء فقط -->
+                    <div id="heartsLayer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+                    <div class="relative z-10 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-red-100 border border-red-300 text-red-700 font-extrabold text-xs sm:text-sm">
+                            <span>❤️</span>
+                            <span>رسالة شكر وعرفان</span>
+                            <span>❤️</span>
+                        </div>
+
+                        <h3 class="text-xl sm:text-2xl font-black text-red-800">
+                            إلى معلماتنا الفاضلات.. صانعات الأثر في مختبر العلوم:
+                        </h3>
+
+                        <p class="text-sm sm:text-lg font-bold text-slate-800 leading-loose">
+                            نتقدم بأسمى آيات الشكر والتقدير لمعلمات المدرسة المبدعات على جهودهن المخلصة وعطائهن اللامحدود داخل المختبر المدرسي؛ حيث حوّلن المفاهيم العلمية إلى تجارب حيّة تنبض بالاكتشاف والدهشة، وغرسن في نفوس طالباتنا حب البحث والتفكير العلمي الدقيق. إن كل شريحة فُحصت تحت المجهر، وكل تفاعل كيميائي أُجري بإتقان، وكل إنجاز علمي تحقق في هذا الصرح التعليمي، هو ثمرة إشرافكنّ الملهم وصبركنّ الجميل. دمتنّ مناراتٍ للعلم والتميز والإبداع.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4) الاستبيان البعدي التفاعلي مع مقارنة بنتيجة الاستبيان القبلي -->
+            <div class="bg-white rounded-3xl shadow-lg border-2 border-brand-teal/35 overflow-hidden">
+                <div class="bg-brand-tealDark px-6 py-4 text-white flex items-center justify-between">
+                    <h3 class="text-lg sm:text-2xl font-extrabold flex items-center gap-2">
+                        <span>📊</span>
+                        <span>الاستبيان البعدي (بعد إتمام محاور الورشة)</span>
+                    </h3>
+                    <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold">قياس الأثر والتحسن</span>
+                </div>
+                <form id="postSurveyForm" onsubmit="submitPostSurvey(event)" class="p-5 sm:p-7 space-y-5">
+                    <div class="p-4 rounded-2xl bg-brand-cream border border-slate-200 space-y-2">
+                        <p class="font-bold text-slate-900">1. بعد حضور الورشة، ما مدى قدرتك على تمييز رموز التحذير الكيميائية (GHS) وتطبيق احتياطاتها؟</p>
+                        <div class="flex flex-wrap gap-4 text-sm font-medium">
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="post1" value="3" required class="accent-brand-teal w-4 h-4"> أتقنتها بدرجة عالية</label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="post1" value="2" class="accent-brand-teal w-4 h-4"> بدرجة جيدة</label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="post1" value="1" class="accent-brand-teal w-4 h-4"> بدرجة مقبولة</label>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-brand-cream border border-slate-200 space-y-2">
+                        <p class="font-bold text-slate-900">2. ما مدى جاهزيتك للتعامل السليم في حالات الطوارئ والانسكابات داخل المختبر؟</p>
+                        <div class="flex flex-wrap gap-4 text-sm font-medium">
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="post2" value="3" required class="accent-brand-teal w-4 h-4"> جاهزة تماماً</label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="post2" value="2" class="accent-brand-teal w-4 h-4"> جاهزة بدرجة جيدة</label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="post2" value="1" class="accent-brand-teal w-4 h-4"> أحتاج لمراجعة إضافية</label>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-brand-cream border border-slate-200 space-y-2">
+                        <p class="font-bold text-slate-900">3. ما مدى استفادتك من استراتيجيات التعلم وأدوات المختبر والتحنيط العلمي المعروضة في الورشة؟</p>
+                        <div class="flex flex-wrap gap-4 text-sm font-medium">
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="post3" value="3" required class="accent-brand-teal w-4 h-4"> استفادة كبيرة جداً</label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="post3" value="2" class="accent-brand-teal w-4 h-4"> استفادة جيدة</label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer"><input type="radio" name="post3" value="1" class="accent-brand-teal w-4 h-4"> استفادة متوسطة</label>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-3 pt-2">
+                        <button type="submit" class="w-full sm:w-auto self-start px-6 py-3 rounded-2xl bg-brand-blue hover:bg-brand-blueLight text-white font-extrabold shadow-lg transition">
+                            إرسال الاستبيان البعدي وعرض المقارنة
+                        </button>
+                        <div id="postSurveyResult" class="hidden p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-emerald-950 text-sm sm:text-base font-bold space-y-1">
+                            <!-- تظهر المقارنة هنا -->
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             الصفحة السادسة: شهادة الإتمام + التقييم بالنجوم + الخاتمة ("دمتم سالمين")
+        ===================================================================== -->
+        <section id="page-6" class="page-hidden space-y-8">
+
+            <!-- حقل إدخال اسم المتدرب/ة -->
+            <div class="max-w-2xl mx-auto bg-white rounded-3xl shadow-md border-2 border-brand-blue/25 p-5 sm:p-6 text-center space-y-3">
+                <label for="traineeNameInput" class="block text-base sm:text-lg font-extrabold text-brand-blue">
+                    اكتبي اسمكِ الثلاثي أو الرباعي ليظهر مباشرة في شهادة الإتمام:
+                </label>
+                <input 
+                    id="traineeNameInput" 
+                    type="text" 
+                    oninput="updateCertificateName(this.value)"
+                    placeholder="مثال: سارة بنت محمد العتيبي" 
+                    class="w-full max-w-md mx-auto px-4 py-3 rounded-2xl bg-brand-cream border-2 border-brand-teal/40 text-center text-base sm:text-lg font-extrabold text-slate-900 focus:outline-none focus:border-brand-orange"
+                >
+            </div>
+
+            <!-- 1) شهادة الإتمام بتصميم فاخر وإطار ذهبي وأيقونة الفوز (كأس/وسام) -->
+            <div id="certificatePrintArea" class="max-w-4xl mx-auto rounded-3xl bg-gradient-to-br from-amber-50 via-[#fffdf7] to-amber-100/70 p-3 sm:p-5 shadow-2xl border-4 border-amber-500">
+                <div class="relative rounded-2xl border-2 border-brand-blue p-6 sm:p-10 text-center space-y-5 bg-white/80">
+                    <!-- زوايا زخرفية -->
+                    <div class="absolute top-3 right-3 w-8 h-8 border-t-4 border-r-4 border-amber-500 rounded-tr-lg"></div>
+                    <div class="absolute top-3 left-3 w-8 h-8 border-t-4 border-l-4 border-amber-500 rounded-tl-lg"></div>
+                    <div class="absolute bottom-3 right-3 w-8 h-8 border-b-4 border-r-4 border-amber-500 rounded-br-lg"></div>
+                    <div class="absolute bottom-3 left-3 w-8 h-8 border-b-4 border-l-4 border-amber-500 rounded-bl-lg"></div>
+
+                    <!-- أيقونة الفوز (كأس / وسام ذهبي) -->
+                    <div class="flex justify-center">
+                        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-b from-amber-300 via-amber-500 to-amber-700 p-1 shadow-xl flex items-center justify-center">
+                            <div class="w-full h-full rounded-full bg-brand-blue flex items-center justify-center text-4xl sm:text-5xl">
+                                🏆
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-lg sm:text-2xl font-extrabold text-brand-blue">
+                        الثانوية ٣١ بالطائف
+                    </div>
+
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-amber-700 tracking-wide">
+                        شهادة إتمام
+                    </h2>
+
+                    <p class="text-base sm:text-xl font-bold text-slate-700">
+                        تشهد إدارة المدرسة بأن المتدرب/ة:
+                    </p>
+
+                    <div id="certTraineeNameDisplay" class="py-2 px-6 mx-auto max-w-xl border-b-2 border-dashed border-amber-600 text-2xl sm:text-3xl font-black text-brand-blue min-h-[48px]">
+                        [ اسم المتدرب / ة ]
+                    </div>
+
+                    <p class="text-base sm:text-xl font-bold text-slate-800 leading-relaxed max-w-2xl mx-auto">
+                        قد أتقن/ت بنجاح الورشة التدريبية التفاعلية <span class="text-brand-orangeDark font-black">"مستكشفات المختبر"</span>
+                        <br>
+                        ومدتها ساعة واحدة بتاريخ: <span id="certDateDisplay" class="text-brand-tealDark font-extrabold"></span>
+                    </p>
+
+                    <!-- التوقيعات في الأسفل -->
+                    <div class="pt-6 mt-4 border-t border-amber-400/50 grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm sm:text-lg font-extrabold text-brand-blue">
+                        <div class="space-y-1">
+                            <div class="text-slate-600 text-xs sm:text-sm font-bold">محضرة المختبر</div>
+                            <div>أ. هدى علي الزهراني</div>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="text-slate-600 text-xs sm:text-sm font-bold">مديرة المدرسة</div>
+                            <div>أ. عبير العبادي</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أزرار الطباعة وحفظ الشهادة كصورة عالية الدقة -->
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <button onclick="window.print()" class="px-6 py-3 rounded-2xl bg-brand-blue hover:bg-brand-blueLight text-white font-extrabold text-sm sm:text-base shadow-lg transition flex items-center gap-2">
+                    <span>🖨️</span>
+                    <span>طباعة الشهادة</span>
+                </button>
+                <button onclick="downloadCertificateImage()" class="px-6 py-3 rounded-2xl bg-brand-orange hover:bg-brand-orangeDark text-white font-extrabold text-sm sm:text-base shadow-lg transition flex items-center gap-2">
+                    <span>📥</span>
+                    <span>حفظ الشهادة كصورة في الجهاز</span>
+                </button>
+            </div>
+
+            <!-- 2) قسم الرضا وتقييم الورشة بالنجوم (1 إلى 5 نجوم تفاعلية) -->
+            <div class="max-w-2xl mx-auto bg-white rounded-3xl shadow-lg border-2 border-brand-teal/30 p-6 text-center space-y-4">
+                <h3 class="text-xl sm:text-2xl font-black text-brand-blue">تقييمكِ ورضاكِ عن ورشة "مستكشفات المختبر"</h3>
+                <p class="text-xs sm:text-sm text-slate-600 font-bold">اضغطي على النجوم لتحديد مستوى رضاكِ عن محتوى الورشة وتنظيمها:</p>
+                
+                <div id="starRatingContainer" class="flex items-center justify-center gap-2 sm:gap-3 text-4xl sm:text-5xl">
+                    <button type="button" onclick="rateWorkshop(1)" class="star-btn text-slate-300 hover:scale-110 transition">★</button>
+                    <button type="button" onclick="rateWorkshop(2)" class="star-btn text-slate-300 hover:scale-110 transition">★</button>
+                    <button type="button" onclick="rateWorkshop(3)" class="star-btn text-slate-300 hover:scale-110 transition">★</button>
+                    <button type="button" onclick="rateWorkshop(4)" class="star-btn text-slate-300 hover:scale-110 transition">★</button>
+                    <button type="button" onclick="rateWorkshop(5)" class="star-btn text-slate-300 hover:scale-110 transition">★</button>
+                </div>
+
+                <div id="ratingFeedback" class="hidden p-3 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 font-extrabold text-sm sm:text-base">
+                    <!-- رسالة الشكر وتأكيد التقييم -->
+                </div>
+            </div>
+
+            <!-- 3) خاتمة الصفحة في الأسفل: مستطيل أطرافه ذهبية وكحلية وداخله كريمي مكتوب بداخله بخط كبير وواضح وأسود: "دمتم سالمين" -->
+            <div class="max-w-xl mx-auto pt-2 pb-4">
+                <div class="rounded-2xl p-1.5 bg-gradient-to-r from-brand-blue via-amber-500 to-brand-blue shadow-xl">
+                    <div class="rounded-xl bg-brand-cream border-2 border-amber-500 py-5 px-6 text-center">
+                        <p class="text-3xl sm:text-4xl font-black text-black tracking-wide">
+                            دمتم سالمين
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== شريط التنقل السفلي الحصري (السابق / التالي) ==================== -->
+    <footer class="w-full bg-white border-t-2 border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] py-4 px-4">
+        <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
+            <button id="btnPrevPage" onclick="changePage(-1)" disabled class="px-5 sm:px-7 py-3 rounded-2xl bg-brand-blue hover:bg-brand-blueLight disabled:opacity-40 disabled:cursor-not-allowed text-white font-extrabold text-sm sm:text-base shadow-md transition flex items-center gap-2">
+                <span>➡️</span>
+                <span>السابق</span>
+            </button>
+
+            <div class="px-4 py-2 rounded-full bg-brand-cream border border-brand-teal/40 text-brand-blue font-extrabold text-xs sm:text-sm">
+                صفحة <span id="currentPageNum" class="text-brand-orangeDark">1</span> من <span id="totalPagesNum">6</span>
+            </div>
+
+            <button id="btnNextPage" onclick="changePage(1)" class="px-5 sm:px-7 py-3 rounded-2xl bg-brand-orange hover:bg-brand-orangeDark disabled:opacity-40 disabled:cursor-not-allowed text-white font-extrabold text-sm sm:text-base shadow-md transition flex items-center gap-2">
+                <span>التالي</span>
+                <span>⬅️</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- ==================== نافذة تكبير الصور (Zoom Modal) ==================== -->
+    <div id="zoomModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeZoomModal(event)">
+        <div class="relative max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border-2 border-brand-orange" onclick="event.stopPropagation()">
+            <div class="bg-brand-blue px-5 py-3 text-white flex items-center justify-between">
+                <h4 id="zoomModalTitle" class="text-sm sm:text-base font-extrabold truncate">معاينة الصورة</h4>
+                <button onclick="closeZoomModal()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center font-bold">✕</button>
+            </div>
+            <div class="p-3 sm:p-5 bg-brand-cream flex items-center justify-center max-h-[80vh]">
+                <img id="zoomModalImg" src="" alt="صورة مكبرة" class="max-w-full max-h-[72vh] object-contain rounded-xl shadow">
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة فهرس رموز المختبر (27 رمزاً) ==================== -->
+    <div id="bookIndexModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3" onclick="if(event.target===this) toggleBookIndexModal()">
+        <div class="bg-wood-900 border-2 border-gold-500 rounded-2xl w-full max-w-3xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-3.5 bg-wood-950 border-b border-gold-500/40 flex items-center justify-between">
+                <h3 class="text-sm sm:text-base font-extrabold text-gold-300">فهرس رموز المختبر التفاعلي (27 رمزاً)</h3>
+                <button type="button" onclick="toggleBookIndexModal()" class="w-8 h-8 rounded-lg bg-wood-800 hover:bg-wood-700 text-gold-300 font-bold">✕</button>
+            </div>
+            <div id="bookIndexListContainer" class="p-3.5 overflow-y-auto space-y-4 bg-parchment-base text-wood-900"></div>
+        </div>
+    </div>
+
+    <!-- ==================== المنطق البرمجي والتفاعلي الكامل للموقع ==================== -->
+    <script>
+        /* -------------------- 0. بيانات ومنطق كتاب رموز المختبر التفاعلي (27 رمزاً) -------------------- */
+        const LAB_SYMBOLS = [
+            { id: 1, category: "رموز المخاطر الكيميائية (GHS)", badgeColor: "bg-red-800 text-amber-100", title: "مادة سامة", subtitle: "سمية حادة (قاتلة أو سامة جداً)", summary: "تدل على المواد ذات السمية الحادة التي قد تسبب الوفاة أو أضراراً صحية جسيمة وفورية حتى عند التعرض لكميات ضئيلة.", hazards: ["تسبب تسمماً حاداً للجهاز العصبي أو التنفسي.", "قد تؤدي للوفاة السريعة عند الاستنشاق أو البلع.", "أمثلة: السيانيد، الزرنيخ، الزئبق، الميثانول."], precautions: ["العمل داخل خزانة سحب الأبخرة (Fume Hood).", "ارتداء القفازات المقاومة والكمامة المناسبة.", "غسل اليدين جيداً بعد الانتهاء."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><polygon points="100,12 188,100 100,188 12,100" fill="#fff" stroke="#d92b2b" stroke-width="14"/><g fill="#111"><path d="M62,126 L138,150 C142,152 146,149 145,145 L64,116 C61,114 57,112 54,115 Z"/><path d="M138,126 L62,150 C58,152 54,149 55,145 L136,116 C139,114 143,112 146,115 Z"/><path d="M100,48 C79,48 67,63 67,81 C67,92 73,100 79,105 L81,118 L119,118 L121,105 C127,100 133,92 133,81 C133,63 121,48 100,48 Z"/></g><circle cx="87" cy="84" r="9.5" fill="#fff"/><circle cx="113" cy="84" r="9.5" fill="#fff"/><polygon points="100,92 95,103 105,103" fill="#fff"/><rect x="88" y="110" width="4" height="8" fill="#fff"/><rect x="98" y="110" width="4" height="8" fill="#fff"/><rect x="108" y="110" width="4" height="8" fill="#fff"/></svg>` },
+            { id: 2, category: "رموز المخاطر الكيميائية (GHS)", badgeColor: "bg-red-800 text-amber-100", title: "غاز تحت الضغط", subtitle: "أسطوانات الغاز المضغوط أو المسال", summary: "يشير إلى غازات مضغوطة أو مسالة داخل أسطوانات تحت ضغط مرتفع قد تنفجر عند التسخين أو السقوط.", hazards: ["خطر الانفجار المفاجئ عند تسخين الأسطوانة.", "حروق جليدية شديدة من الغازات المبردة.", "احتمال الاختناق في الأماكن المغلقة."], precautions: ["تثبيت الأسطوانات بسلاسل أمان.", "إبعادها عن مصادر الحرارة وأشعة الشمس.", "استخدام منظمات ضغط مناسبة."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><polygon points="100,12 188,100 100,188 12,100" fill="#fff" stroke="#d92b2b" stroke-width="14"/><g transform="translate(100,100) rotate(-32) translate(-100,-100)" fill="#111"><rect x="52" y="83" width="84" height="34" rx="14"/><rect x="134" y="93" width="14" height="14" rx="2"/><rect x="145" y="88" width="5" height="24" rx="2"/></g></svg>` },
+            { id: 3, category: "رموز المخاطر الكيميائية (GHS)", badgeColor: "bg-red-800 text-amber-100", title: "خطر صحي خطير", subtitle: "مخاطر صحية مزمنة وطويلة الأمد", summary: "ينبه إلى المواد التي تسبب أضراراً صحية خطيرة وطويلة الأمد مثل السرطان أو الطفرات الجينية أو تلف الأعضاء.", hazards: ["مواد مسرطنة أو مسببة للطفرات الوراثية.", "تسبب حساسية تنفسية حادة أو تلف الأعضاء.", "خطر الاستنشاق القاتل."], precautions: ["تجنب استنشاق الغبار أو الأبخرة.", "استخدام معدات الوقاية التنفسية.", "حفظها في خزائن مغلقة وموسومة."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><polygon points="100,12 188,100 100,188 12,100" fill="#fff" stroke="#d92b2b" stroke-width="14"/><circle cx="100" cy="64" r="16" fill="#111"/><path d="M64,136 C64,104 78,86 100,86 C122,86 136,104 136,136 Z" fill="#111"/><polygon points="100,90 104,106 121,98 108,111 124,119 106,118 111,134 100,121 89,134 94,118 76,119 92,111 79,98 96,106" fill="#fff"/></svg>` },
+            { id: 4, category: "رموز المخاطر الكيميائية (GHS)", badgeColor: "bg-red-800 text-amber-100", title: "مهيج أو ضار", subtitle: "تهيج الجلد والعينين والجهاز التنفسي", summary: "يدل على المواد التي تسبب تهيجاً في الجلد أو العينين أو الجهاز التنفسي أو دواراً ونعاساً.", hazards: ["تهيج واحمرار في الجلد والعينين.", "تهيج الحلق والسعال عند استنشاق الأبخرة.", "قد تضر بطبقة الأوزون."], precautions: ["ارتداء نظارات السلامة والقفازات.", "تجنب ملامسة المادة للجلد.", "تهوية المختبر جيداً."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><polygon points="100,12 188,100 100,188 12,100" fill="#fff" stroke="#d92b2b" stroke-width="14"/><path d="M91,50 L109,50 L106,116 L94,116 Z" fill="#111"/><circle cx="100" cy="138" r="10.5" fill="#111"/></svg>` },
+            { id: 5, category: "رموز المخاطر الكيميائية (GHS)", badgeColor: "bg-red-800 text-amber-100", title: "مادة آكلة (مسببة للتآكل)", subtitle: "حروق كيميائية وتآكل المعادن", summary: "يشير إلى الأحماض والقواعد القوية القادرة على تدمير الأنسجة الحية وتآكل المعادن.", hazards: ["حروق كيميائية شديدة للجلد وتلف للعينين.", "تآكل المعادن والطاولات المخبرية.", "أمثلة: حمض الكبريتيك وهيدروكسيد الصوديوم."], precautions: ["إضافة الحمض إلى الماء ببطء وليس العكس.", "ارتداء المعطف والقفازات السميكة وواقي الوجه.", "معرفة موقع دش الطوارئ ومغسلة العيون."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><polygon points="100,12 188,100 100,188 12,100" fill="#fff" stroke="#d92b2b" stroke-width="14"/><g fill="#111"><g transform="translate(76,66) rotate(-35)"><rect x="-18" y="-6" width="36" height="12" rx="4" fill="none" stroke="#111" stroke-width="3.5"/><rect x="-12" y="-3" width="22" height="6"/></g><g transform="translate(124,66) rotate(35)"><rect x="-18" y="-6" width="36" height="12" rx="4" fill="none" stroke="#111" stroke-width="3.5"/><rect x="-10" y="-3" width="22" height="6"/></g><circle cx="66" cy="88" r="3"/><circle cx="66" cy="100" r="3"/><circle cx="134" cy="88" r="3"/><circle cx="134" cy="100" r="3"/><path d="M44,114 L60,114 L63,121 L70,121 L73,114 L88,114 L88,125 L44,125 Z"/><path d="M106,120 L126,112 L130,117 L136,117 L139,112 L154,114 L154,120 L141,121 L155,124 L154,129 L139,127 L151,132 L149,136 L135,132 L144,138 L141,142 L123,133 L106,133 Z"/></g></svg>` },
+            { id: 6, category: "رموز المخاطر الكيميائية (GHS)", badgeColor: "bg-red-800 text-amber-100", title: "متفجرات", subtitle: "مواد غير مستقرة وقابلة للانفجار", summary: "يدل على المواد غير المستقرة التي قد تنفجر نتيجة الصدمة أو الاحتكاك أو الشرر أو الحرارة.", hazards: ["انفجار عنيف وتطاير شظايا خطيرة.", "حساسية عالية للصدمات والكهرباء الساكنة.", "أمثلة: النيتروجلسرين والبيروكسيدات."], precautions: ["تجنب الصدمات والاحتكاك.", "حفظها بعيداً عن اللهب والشرر.", "استخدام حواجز واقية وكميات ضئيلة."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><polygon points="100,12 188,100 100,188 12,100" fill="#fff" stroke="#d92b2b" stroke-width="14"/><g fill="#111"><circle cx="84" cy="116" r="19"/><polygon points="96,98 112,62 108,94 138,70 116,102 152,96 118,112 146,128 112,120 122,146 102,124"/><polygon points="75,84 82,66 86,86"/><polygon points="122,56 130,48 128,62"/><polygon points="148,80 160,76 152,88"/></g></svg>` },
+            { id: 7, category: "رموز المخاطر الكيميائية (GHS)", badgeColor: "bg-red-800 text-amber-100", title: "قابل للاشتعال", subtitle: "سوائل وغازات ومواد صلبة سريعة الاشتعال", summary: "يشير إلى المواد التي تشتعل بسهولة عند درجات حرارة منخفضة أو بمجرد ملامسة شرارة.", hazards: ["سرعة اشتعال الأبخرة المتصاعدة.", "نشوب حرائق يصعب إطفاؤها بالماء.", "أمثلة: الإيثانول، الأسيتون، الإيثر."], precautions: ["منع أي لهب مكشوف بالقرب منها.", "تخزينها في خزائن مقاومة للحريق.", "التسخين بحمام مائي بدلاً من اللهب المباشر."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><polygon points="100,12 188,100 100,188 12,100" fill="#fff" stroke="#d92b2b" stroke-width="14"/><rect x="64" y="138" width="72" height="5" rx="2" fill="#111"/><path d="M100,48 C104,68 118,75 114,94 C121,88 126,78 125,68 C136,82 140,103 130,121 C124,131 113,135 103,135 C110,127 111,116 105,107 C103,115 97,118 95,112 C90,119 92,129 98,135 C85,135 73,128 69,115 C64,100 71,82 81,72 C79,81 82,88 87,91 C84,74 92,60 100,48 Z" fill="#111"/></svg>` },
+            { id: 8, category: "رموز المخاطر الكيميائية (GHS)", badgeColor: "bg-red-800 text-amber-100", title: "مادة مؤكسدة", subtitle: "مواد تزيد من اشتعال الحرائق وتغذيها", summary: "يدل على المواد المؤكسدة التي تطلق الأكسجين وتزيد من شدة الحرائق حتى في غياب الهواء.", hazards: ["تغذية الحرائق بالأكسجين وصعوبة إطفائها.", "تفاعل عنيف مع المواد القابلة للاشتعال.", "أمثلة: فوق أكسيد الهيدروجين والبرمنجنات."], precautions: ["فصلها عن المواد القابلة للاشتعال.", "منع تلوث العبوات بالمواد العضوية.", "ارتداء النظارات والقفازات الواقية."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><polygon points="100,12 188,100 100,188 12,100" fill="#fff" stroke="#d92b2b" stroke-width="14"/><rect x="66" y="142" width="68" height="5" rx="2" fill="#111"/><circle cx="100" cy="117" r="19" fill="none" stroke="#111" stroke-width="7"/><path d="M100,44 C104,58 114,63 111,76 C116,71 120,64 119,57 C127,67 130,82 122,94 C118,99 112,101 106,101 C110,95 110,88 105,82 C103,87 99,89 97,85 C93,90 95,97 99,101 C90,101 81,96 78,87 C75,76 80,64 87,58 C86,64 88,69 91,71 C89,59 95,51 100,44 Z" fill="#111"/></svg>` },
+            { id: 9, category: "رموز المخاطر الكيميائية (GHS)", badgeColor: "bg-red-800 text-amber-100", title: "خطر على البيئة المائية", subtitle: "سمية حادة ومزمنة للكائنات المائية", summary: "ينبه إلى المواد السامة للأسماك والطحالب والتي تلوث المياه الجوفية والأنهار والبحار.", hazards: ["نفوق الأسماك وتدمير التوازن البيئي.", "تراكم حيوي في السلسلة الغذائية.", "أمثلة: أملاح المعادن الثقيلة والمبيدات."], precautions: ["يُمنع سكبها في أحواض الغسيل.", "تجميعها في حاويات نفايات خطرة.", "احتواء الانسكابات بمواد ماصة."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><polygon points="100,12 188,100 100,188 12,100" fill="#fff" stroke="#d92b2b" stroke-width="14"/><g fill="#111" stroke="#111" stroke-linecap="round"><path d="M52,126 L94,126 L108,136 L148,136" stroke-width="5" fill="none"/><path d="M74,126 L74,88 M74,104 L58,86 M74,98 L90,80 M74,88 L66,72 M74,88 L82,70" stroke-width="4.5" fill="none"/><path d="M96,120 C106,110 122,110 132,120 L142,113 L140,127 L132,120 C122,129 106,129 96,120 Z" stroke-width="2"/><circle cx="105" cy="119" r="2" fill="#fff" stroke="none"/></g></svg>` },
+            { id: 10, category: "رموز التحذير", badgeColor: "bg-amber-600 text-wood-950", title: "أشعة ليزر", subtitle: "تحذير من الإشعاع الليزري المركز", summary: "يحذر من أجهزة تستخدم أشعة ليزر عالية الطاقة قد تسبب تلفاً لشبكية العين أو حروقاً جلدية.", hazards: ["إصابة شبكية العين عند النظر المباشر أو المنعكس.", "حروق جلدية أو اشتعال المواد.", "انبعاث أبخرة عند تفاعل الليزر."], precautions: ["ارتداء نظارات الحماية الخاصة بالليزر.", "إزالة الأسطح العاكسة والساعات.", "عدم النظر في مسار الشعاع."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><polygon points="100,18 186,172 14,172" fill="#facc15" stroke="#111" stroke-width="11" stroke-linejoin="round"/><g stroke="#111" stroke-linecap="round"><line x1="88" y1="122" x2="152" y2="122" stroke-width="5"/><line x1="88" y1="86" x2="88" y2="154" stroke-width="3.5"/><line x1="56" y1="122" x2="118" y2="122" stroke-width="3.5"/><line x1="65" y1="99" x2="111" y2="145" stroke-width="3.5"/><line x1="111" y1="99" x2="65" y2="145" stroke-width="3.5"/></g><circle cx="88" cy="122" r="11" fill="#111"/></svg>` },
+            { id: 11, category: "رموز التحذير", badgeColor: "bg-amber-600 text-wood-950", title: "خطر إشعاعي", subtitle: "وجود مواد مشعة أو إشعاعات مؤينة", summary: "يدل على وجود نظائر مشعة أو أجهزة تصدر إشعاعات مؤينة تخترق الأنسجة الحية.", hazards: ["تلف الخلايا والحمض النووي.", "تلوث إشعاعي للمعدات والبيئة.", "تأثيرات صحية تراكمية."], precautions: ["تقليل زمن التعرض وزيادة المسافة.", "استخدام الدروع الرصاصية ومقياس الجرعات.", "قصر الدخول على المختصين."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><polygon points="100,18 186,172 14,172" fill="#facc15" stroke="#111" stroke-width="11" stroke-linejoin="round"/><g transform="translate(100,122)"><circle cx="0" cy="0" r="8" fill="#111"/><path d="M-21,-36 A42,42 0 0,1 21,-36 L11,-19 A22,22 0 0,0 -11,-19 Z" fill="#111"/><path d="M-21,-36 A42,42 0 0,1 21,-36 L11,-19 A22,22 0 0,0 -11,-19 Z" transform="rotate(120)" fill="#111"/><path d="M-21,-36 A42,42 0 0,1 21,-36 L11,-19 A22,22 0 0,0 -11,-19 Z" transform="rotate(240)" fill="#111"/></g></svg>` },
+            { id: 12, category: "رموز التحذير", badgeColor: "bg-amber-600 text-wood-950", title: "خطر بيولوجي", subtitle: "كائنات دقيقة معدية أو عينات حيوية خطرة", summary: "يحذر من وجود بكتيريا ممرضة أو فيروسات أو عينات حيوية قد تنقل العدوى.", hazards: ["انتقال العدوى بالاستنشاق أو الوخز.", "انتشار مسببات الأمراض.", "مخاطر النفايات الطبية الملوثة."], precautions: ["العمل داخل كبائن السلامة البيولوجية.", "تعقيم الأدوات بالأوتوكلاف والمطهرات.", "التخلص من المخلفات في حاويات الخطر البيولوجي."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><polygon points="100,18 186,172 14,172" fill="#facc15" stroke="#111" stroke-width="11" stroke-linejoin="round"/><g transform="translate(100,124) scale(0.88)" fill="none" stroke="#111"><circle cx="0" cy="0" r="14" stroke-width="4"/><g transform="rotate(0)"><path d="M-19,-14 A22,22 0 1,1 19,-14" stroke-width="7.5"/><circle cx="0" cy="-24" r="13" stroke="#facc15" stroke-width="4"/></g><g transform="rotate(120)"><path d="M-19,-14 A22,22 0 1,1 19,-14" stroke-width="7.5"/><circle cx="0" cy="-24" r="13" stroke="#facc15" stroke-width="4"/></g><g transform="rotate(240)"><path d="M-19,-14 A22,22 0 1,1 19,-14" stroke-width="7.5"/><circle cx="0" cy="-24" r="13" stroke="#facc15" stroke-width="4"/></g></g></svg>` },
+            { id: 13, category: "رموز السلامة العامة في المختبر", badgeColor: "bg-blue-800 text-white", title: "ارتداء أحذية السلامة", subtitle: "حماية القدمين من الانسكابات والزجاج", summary: "يلزم بارتداء أحذية مغلقة ومقاومة للمواد الكيميائية والانزلاق داخل المختبر.", hazards: ["انسكاب الأحماض على القدمين.", "إصابة القدمين بشظايا الزجاج.", "الانزلاق على الأرضيات الرطبة."], precautions: ["منع الصنادل والأحذية المفتوحة تماماً.", "اختيار أحذية بنعل مانع للانزلاق.", "الحفاظ على نظافة الحذاء."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><circle cx="100" cy="100" r="88" fill="#135aa6"/><g fill="#fff"><path d="M58,54 L94,54 L94,96 C94,104 102,110 118,113 L142,118 C150,120 154,126 154,134 L154,139 L58,139 Z"/><path d="M56,143 L156,143 L156,150 L56,150 Z"/></g></svg>` },
+            { id: 14, category: "رموز السلامة العامة في المختبر", badgeColor: "bg-blue-800 text-white", title: "ارتداء قناع الوجه", subtitle: "حماية الجهاز التنفسي من الأبخرة والغبار", summary: "يدل على وجوب ارتداء الكمامة أو قناع التنفس لحماية الأنف والفم والرئتين.", hazards: ["استنشاق المساحيق الكيميائية الدقيقة.", "انتقال الرذاذ الملوث.", "تهيج الأغشية المخاطية."], precautions: ["اختيار القناع المناسب لطبيعة العمل.", "إحكام القناع حول الأنف والفم.", "استبداله فوراً عند التلوث."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><circle cx="100" cy="100" r="88" fill="#135aa6"/><path d="M62,92 C62,62 78,44 100,44 C122,44 138,62 138,92" fill="none" stroke="#fff" stroke-width="4.5"/><path d="M70,94 Q100,86 130,94 L126,126 Q100,144 74,126 Z" fill="#fff"/></svg>` },
+            { id: 15, category: "رموز السلامة العامة في المختبر", badgeColor: "bg-blue-800 text-white", title: "ارتداء المعطف المختبري", subtitle: "حماية الجسم والملابس الشخصية", summary: "يفرض ارتداء المعطف المختبري (البالطو) بأكمام طويلة ومغلق الأزرار طوال التواجد بالمختبر.", hazards: ["تلوث الملابس الشخصية بالمواد الخطرة.", "حروق الجلد من تناثر القطرات.", "اشتعال الملابس الفضفاضة."], precautions: ["إغلاق جميع أزرار المعطف المختبري.", "اختيار معطف قطني سميك.", "خلع المعطف قبل مغادرة المختبر."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><circle cx="100" cy="100" r="88" fill="#135aa6"/><path d="M84,46 L116,46 L138,56 L152,126 L139,129 L126,78 L126,154 L74,154 L74,78 L61,129 L48,126 L62,56 Z" fill="#fff"/><g stroke="#135aa6" stroke-width="2.5" fill="none"><polyline points="87,46 100,76 113,46"/><line x1="100" y1="76" x2="100" y2="154"/></g></svg>` },
+            { id: 16, category: "رموز السلامة العامة في المختبر", badgeColor: "bg-blue-800 text-white", title: "ارتداء القفازات", subtitle: "حماية اليدين من التلامس الكيميائي والحيوي", summary: "يشير إلى إلزامية ارتداء القفازات الواقية عند التعامل مع المواد الكيميائية والحيوية.", hazards: ["امتصاص السموم عبر جلد اليدين.", "الحروق الكيميائية والتهيج الجلدي.", "انتقال العدوى البيولوجية."], precautions: ["اختيار خامة القفاز المناسبة.", "فحص القفازات من الثقوب قبل اللبس.", "خلعها بطريقة صحيحة وغسل اليدين."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><circle cx="100" cy="100" r="88" fill="#135aa6"/><g fill="#fff" stroke="#135aa6" stroke-width="2"><path d="M74,148 L74,104 L62,88 C60,84 64,80 68,83 L76,92 L76,58 C76,54 82,54 82,58 L82,86 L84,52 C84,48 90,48 90,52 L90,85 L92,55 C92,51 98,51 98,55 L98,87 L100,64 C100,60 106,60 106,64 L106,112 L104,148 Z"/></g></svg>` },
+            { id: 17, category: "رموز السلامة العامة في المختبر", badgeColor: "bg-blue-800 text-white", title: "ارتداء نظارات السلامة", subtitle: "حماية العينين من الرذاذ والشظايا", summary: "يلزم بارتداء نظارات السلامة ذات الحواف الجانبية لحماية العينين من الرذاذ وشظايا الزجاج.", hazards: ["تناثر الأحماض داخل العين.", "تطاير شظايا الزجاج عند التسخين.", "تهيج العينين بالأبخرة."], precautions: ["ارتداء النظارات قبل لمس أي مادة.", "تجنب العدسات اللاصقة في المختبر.", "استخدام واقي الوجه للتفاعلات العنيفة."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><circle cx="100" cy="100" r="88" fill="#135aa6"/><path d="M46,84 L154,84 L158,108 C158,120 146,126 130,126 C116,126 108,118 105,108 L95,108 C92,118 84,126 70,126 C54,126 42,120 42,108 Z" fill="#fff"/><path d="M52,90 L93,90 L90,108 C88,116 80,120 69,120 C56,120 49,115 49,106 Z" fill="#135aa6"/><path d="M148,90 L107,90 L110,108 C112,116 120,120 131,120 C144,120 151,115 151,106 Z" fill="#135aa6"/></svg>` },
+            { id: 18, category: "رموز الإلزام", badgeColor: "bg-sky-800 text-white", title: "قراءة تعليمات السلامة", subtitle: "الاطلاع على دليل التشغيل وصحيفة بيانات السلامة", summary: "يلزم بقراءة كتيب التعليمات وصحيفة بيانات السلامة (SDS) قبل تشغيل الجهاز أو استخدام المادة.", hazards: ["خلط مواد غير متوافقة كيميائياً.", "إتلاف الأجهزة بالتشغيل الخاطئ.", "الجهل بطرق الإسعافات الأولية."], precautions: ["قراءة ملصق العبوة وصحيفة SDS.", "الالتزام بخطوات التجربة المعتمدة.", "الاستفسار عن أي خطوة غير واضحة."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><circle cx="100" cy="100" r="88" fill="#135aa6"/><g fill="#fff"><circle cx="84" cy="64" r="14"/><path d="M62,146 L62,102 C62,88 72,82 84,82 C94,82 102,88 106,98 L114,114 L96,120 L92,146 Z"/><path d="M104,96 L124,88 L124,124 L104,132 Z"/><path d="M126,88 L146,96 L146,132 L126,124 Z"/></g></svg>` },
+            { id: 19, category: "رموز الإلزام", badgeColor: "bg-sky-800 text-white", title: "الحفاظ على نظافة المكان", subtitle: "ترتيب طاولة العمل والتخلص السليم من النفايات", summary: "يدل على وجوب الحفاظ على نظافة المختبر والتخلص من النفايات في الحاويات المخصصة.", hazards: ["التعثر أو الانسكاب بسبب تكدس الأدوات.", "تلوث العينات ببقايا المواد.", "حرائق المناديل الملوثة بالمذيبات."], precautions: ["تنظيف الطاولة قبل وبعد التجربة.", "فرز النفايات في السلال المخصصة.", "إعادة الأدوات لأماكنها."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><circle cx="100" cy="100" r="88" fill="#135aa6"/><g fill="#fff"><circle cx="122" cy="54" r="11"/><path d="M114,68 L130,68 L134,106 L132,150 L124,150 L122,112 L118,150 L110,150 L112,106 Z"/><path d="M68,110 L96,110 L92,150 L72,150 Z" fill="none" stroke="#fff" stroke-width="3.5"/></g></svg>` },
+            { id: 20, category: "رموز الإلزام", badgeColor: "bg-sky-800 text-white", title: "التأريض الكهربائي", subtitle: "توصيل الأجهزة المعدنية بالأرض لتفريغ الشحنات", summary: "يلزم بتوصيل الأجهزة الكهربائية والمعدنية بسلك التأريض لتفريغ الشحنات الساكنة.", hazards: ["صدمة كهربائية عند حدوث تماس.", "شرارة كهرباء ساكنة تشعل الأبخرة.", "تلف الأجهزة الحساسة."], precautions: ["التأكد من سلامة القابس المؤرض.", "تأريض أوعية المذيبات أثناء التعبئة.", "عدم استخدام أسلاك تالفة."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><circle cx="100" cy="100" r="88" fill="#135aa6"/><g stroke="#fff" stroke-width="7" stroke-linecap="round"><line x1="100" y1="48" x2="100" y2="106"/><line x1="58" y1="106" x2="142" y2="106"/><line x1="72" y1="124" x2="128" y2="124"/><line x1="86" y1="142" x2="114" y2="142"/></g></svg>` },
+            { id: 21, category: "رموز الحظر", badgeColor: "bg-red-700 text-white", title: "ممنوع التدخين", subtitle: "حظر التدخين تماماً داخل المختبر ومحيطه", summary: "يحظر التدخين بجميع أشكاله داخل المختبر أو قرب مخازن المواد الكيميائية.", hazards: ["اشتعال أبخرة المذيبات فوراً.", "انتقال السموم من اليدين للفم.", "تلف أجهزة القياس الحساسة."], precautions: ["منع التدخين في كافة المرافق.", "عدم إدخال الولاعات وأعواد الثقاب.", "الإبلاغ الفوري عن أي مخالفة."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><circle cx="100" cy="100" r="84" fill="#fff" stroke="#dc2626" stroke-width="14"/><rect x="48" y="106" width="84" height="14" fill="#111"/><rect x="136" y="106" width="16" height="14" fill="#111"/><line x1="42" y1="42" x2="158" y2="158" stroke="#dc2626" stroke-width="14"/></svg>` },
+            { id: 22, category: "رموز الحظر", badgeColor: "bg-red-700 text-white", title: "ممنوع استخدام النار", subtitle: "حظر اللهب المكشوف ومصادر الاشتعال", summary: "يمنع إشعال أعواد الثقاب أو مواقد اللهب المكشوف قرب المذيبات المتطايرة.", hazards: ["نشوب حرائق سريعة وانفجار الأبخرة.", "اشتعال الغازات المتسربة.", "حروق حرارية."], precautions: ["استبدال اللهب بألواح تسخين كهربائية.", "التأكد من خلو المكان من المذيبات.", "معرفة مكان طفايات الحريق."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><circle cx="100" cy="100" r="84" fill="#fff" stroke="#dc2626" stroke-width="14"/><path d="M98,46 C104,64 118,72 114,90 C121,84 126,74 124,64 C134,78 136,98 124,110 C114,118 92,118 82,108 C72,96 76,76 88,64 C86,74 90,82 95,86 C91,70 94,56 98,46 Z" fill="#111"/><line x1="42" y1="42" x2="158" y2="158" stroke="#dc2626" stroke-width="14"/></svg>` },
+            { id: 23, category: "رموز الحظر", badgeColor: "bg-red-700 text-white", title: "ممنوع الأكل والشرب", subtitle: "حظر تناول أو تخزين الطعام والشراب في المختبر", summary: "يحظر إدخال أو تناول أي أطعمة أو مشروبات داخل المختبر أو استخدام الأواني المخبرية للشرب.", hazards: ["تلوث الطعام بالمواد السامة والجراثيم.", "الخلط القاتل بين زجاجات المياه والمحاليل.", "ابتلاع الأبخرة المترسبة على الطعام."], precautions: ["تناول الطعام في الاستراحة الخارجية فقط.", "عدم وضع زجاجات المياه على الطاولات.", "غسل اليدين قبل الخروج."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><circle cx="100" cy="100" r="84" fill="#fff" stroke="#dc2626" stroke-width="14"/><g fill="#111"><path d="M54,112 C54,96 96,96 96,112 Z"/><rect x="52" y="116" width="46" height="6" rx="3"/><path d="M106,86 L138,86 L133,136 L111,136 Z"/></g><line x1="42" y1="42" x2="158" y2="158" stroke="#dc2626" stroke-width="14"/></svg>` },
+            { id: 24, category: "رموز المعلومات والإرشادات", badgeColor: "bg-emerald-800 text-white", title: "مخرج طوارئ", subtitle: "مسار الهروب الآمن في حالات الطوارئ", summary: "يرشد إلى أقرب باب أو مسار إخلاء آمن يجب التوجه إليه بهدوء عند الطوارئ.", hazards: ["الارتباك وسلوك ممرات مغلقة.", "الاختناق بالدخان عند التأخر.", "وجود عوائق أمام الأبواب."], precautions: ["معرفة موقع أقرب مخرج طوارئ.", "إبقاء الممرات خالية تماماً.", "التوجه لنقطة التجمع الخارجية."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><rect x="16" y="16" width="168" height="168" rx="14" fill="#0d7a3e"/><rect x="112" y="34" width="54" height="132" fill="#fff"/><g fill="#fff"><circle cx="88" cy="56" r="11"/><path d="M76,72 L98,74 L116,84 L112,92 L96,84 L92,106 L112,124 L106,154 L97,152 L101,128 L84,114 L72,134 L48,134 L48,125 L67,125 L78,104 L74,84 L58,94 L53,87 Z"/></g></svg>` },
+            { id: 25, category: "رموز المعلومات والإرشادات", badgeColor: "bg-emerald-800 text-white", title: "دش الطوارئ", subtitle: "غسل الجسم بالكامل عند الانسكابات الكيميائية", summary: "يدل على موقع دش الطوارئ لغسل الجسم بكميات غزيرة من الماء فوراً عند الانسكاب.", hazards: ["استمرار تآكل الجلد وامتصاص السموم.", "اشتعال الملابس المختبرية.", "تأخر الوصول للدش بسبب العوائق."], precautions: ["الوقوف تحت الدش لمدة 15 دقيقة متواصلة.", "خلع الملابس الملوثة أثناء تدفق الماء.", "فحص الدش أسبوعياً."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><rect x="16" y="16" width="168" height="168" rx="14" fill="#0d7a3e"/><path d="M168,36 L100,36 L100,48" fill="none" stroke="#fff" stroke-width="7"/><path d="M84,56 L116,56 L106,46 L94,46 Z" fill="#fff"/><g fill="#fff"><circle cx="100" cy="92" r="10"/><path d="M84,106 L116,106 L118,136 L111,136 L110,168 L102,168 L102,140 L98,140 L98,168 L90,168 L89,136 L82,136 Z"/></g></svg>` },
+            { id: 26, category: "رموز المعلومات والإرشادات", badgeColor: "bg-emerald-800 text-white", title: "غسل العيون", subtitle: "محطة غسيل العينين الفوري في حالات الطوارئ", summary: "يشير إلى موقع محطة غسل العيون لغسل العينين فوراً عند دخول أي مادة كيميائية.", hazards: ["تلف القرنية وفقدان البصر خلال ثوانٍ.", "التهاب حاد في العين.", "فرك العين باليدين الملوثتين."], precautions: ["إبقاء الجفون مفتوحة وتوجيه الماء 15 دقيقة.", "تحريك مقلة العين في كل الاتجاهات.", "طلب الرعاية الطبية فوراً."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><rect x="16" y="16" width="168" height="168" rx="14" fill="#0d7a3e"/><path d="M56,66 Q100,34 144,66 Q100,98 56,66 Z" fill="#fff"/><circle cx="100" cy="66" r="14" fill="#0d7a3e"/><circle cx="100" cy="66" r="6" fill="#fff"/><path d="M74,128 L126,128 L116,144 L84,144 Z" fill="#fff"/><rect x="94" y="144" width="12" height="22" fill="#fff"/></svg>` },
+            { id: 27, category: "رموز المعلومات والإرشادات", badgeColor: "bg-emerald-800 text-white", title: "الإسعافات الأولية", subtitle: "صندوق أو غرفة الإسعافات الأولية", summary: "يدل الهلال الأبيض على خلفية حمراء على مكان حقيبة الإسعافات الأولية للتعامل السريع مع الإصابات.", hazards: ["تلوث الجروح المكشوفة بالمواد الكيميائية.", "تفاقم الإصابات الطفيفة.", "نقص المستلزمات الطبية."], precautions: ["معرفة موقع صندوق الإسعافات الأولية.", "تغطية الجروح بضمادة مقاومة للماء.", "إبلاغ مشرف المختبر عند أي إصابة."], svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><rect x="16" y="16" width="168" height="168" rx="14" fill="#dc2626"/><path d="M132,54 A54,54 0 1,0 132,146 A45,45 0 1,1 132,54 Z" fill="#fff"/></svg>` }
+        ];
+
+        let bookCurrentPage = 0;
+        const bookTotalPages = LAB_SYMBOLS.length;
+        let bookIsFlipping = false;
+
+        function playBookFlipSound() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const bufferSize = ctx.sampleRate * 0.2;
+                const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * Math.sin((i / bufferSize) * Math.PI) * 0.14;
+                }
+                const noise = ctx.createBufferSource();
+                noise.buffer = buffer;
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(1100, ctx.currentTime);
+                noise.connect(filter);
+                filter.connect(ctx.destination);
+                noise.start();
+            } catch (e) {}
+        }
+
+        function renderBookSpread(pageIndex) {
+            const rightPageContent = document.getElementById('bookRightPageContent');
+            const leftPageContent = document.getElementById('bookLeftPageContent');
+            const pageIndicator = document.getElementById('bookPageIndicator');
+            const prevBtn = document.getElementById('bookPrevBtn');
+            const nextBtn = document.getElementById('bookNextBtn');
+            if (!rightPageContent || !leftPageContent) return;
+
+            prevBtn.disabled = pageIndex === 0;
+            nextBtn.disabled = pageIndex === bookTotalPages;
+
+            if (pageIndex === 0) {
+                pageIndicator.textContent = "الغلاف والمقدمة";
+                rightPageContent.innerHTML = `
+                    <div class="w-full flex justify-end px-2 text-[10px] text-gold-700 font-bold">GHS & ISO</div>
+                    <div class="my-auto flex flex-col items-center text-center px-2">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-wood-800 to-wood-950 border-2 border-gold-500 shadow-lg flex items-center justify-center mb-3 text-3xl">🧪</div>
+                        <div class="px-2.5 py-0.5 rounded-full bg-gold-500/20 border border-gold-600/40 text-wood-800 text-[10px] font-bold mb-1">الدليل الشامل للسلامة</div>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-wood-900 mb-2">رموز المختبر</h2>
+                        <p class="text-[11px] sm:text-xs text-wood-700 font-medium leading-relaxed">جميع الرموز المعتمدة في المختبرات العلمية مع معانيها وإرشادات الوقاية</p>
+                    </div>
+                    <button type="button" onclick="bookNextPage()" class="px-4 py-1.5 rounded-xl bg-wood-900 text-gold-300 border border-gold-500/60 text-xs font-bold shadow">ابدأ التصفح ←</button>
+                `;
+                leftPageContent.innerHTML = `
+                    <div class="w-full flex justify-between px-2 text-[10px] text-gold-700 font-bold"><span>محتويات الكتاب</span><span>27 رمزاً</span></div>
+                    <div class="my-auto overflow-y-auto custom-scroll px-1 space-y-1.5 text-[11px] w-full">
+                        <h3 class="font-serif text-base font-bold text-wood-900 border-b border-gold-600/30 pb-1">أقسام الموسوعة</h3>
+                        <button type="button" onclick="bookGoToPage(1)" class="w-full flex justify-between p-1.5 rounded-lg bg-parchment-light hover:bg-gold-400/25 border border-gold-600/30 font-bold text-red-900"><span>1. المخاطر الكيميائية (GHS)</span><span>9</span></button>
+                        <button type="button" onclick="bookGoToPage(10)" class="w-full flex justify-between p-1.5 rounded-lg bg-parchment-light hover:bg-gold-400/25 border border-gold-600/30 font-bold text-amber-900"><span>2. رموز التحذير</span><span>3</span></button>
+                        <button type="button" onclick="bookGoToPage(13)" class="w-full flex justify-between p-1.5 rounded-lg bg-parchment-light hover:bg-gold-400/25 border border-gold-600/30 font-bold text-blue-900"><span>3. السلامة العامة</span><span>5</span></button>
+                        <button type="button" onclick="bookGoToPage(18)" class="w-full flex justify-between p-1.5 rounded-lg bg-parchment-light hover:bg-gold-400/25 border border-gold-600/30 font-bold text-sky-900"><span>4. رموز الإلزام</span><span>3</span></button>
+                        <button type="button" onclick="bookGoToPage(21)" class="w-full flex justify-between p-1.5 rounded-lg bg-parchment-light hover:bg-gold-400/25 border border-gold-600/30 font-bold text-rose-900"><span>5. رموز الحظر</span><span>3</span></button>
+                        <button type="button" onclick="bookGoToPage(24)" class="w-full flex justify-between p-1.5 rounded-lg bg-parchment-light hover:bg-gold-400/25 border border-gold-600/30 font-bold text-emerald-900"><span>6. المعلومات والإرشادات</span><span>4</span></button>
+                    </div>
+                    <div class="text-center text-[10px] text-gold-700 font-bold">صفحة المقدمة</div>
+                `;
+            } else {
+                const item = LAB_SYMBOLS[pageIndex - 1];
+                pageIndicator.textContent = `رمز ${item.id} من ${bookTotalPages}`;
+                rightPageContent.innerHTML = `
+                    <div class="w-full flex justify-center"><span class="px-2.5 py-0.5 rounded-full ${item.badgeColor} text-[10px] font-bold text-center">${item.category}</span></div>
+                    <div class="my-auto flex flex-col items-center justify-center w-full">
+                        <div class="w-28 h-28 sm:w-40 sm:h-40 p-2 rounded-2xl bg-white/80 border border-gold-600/30 shadow-inner flex items-center justify-center">${item.svg}</div>
+                        <div class="mt-3 px-3 py-1.5 rounded-xl bg-wood-900 border border-gold-500/70 shadow text-center">
+                            <h2 class="text-sm sm:text-xl font-extrabold text-gold-300">${item.title}</h2>
+                        </div>
+                    </div>
+                    <div class="w-full flex justify-between px-2 text-[10px] text-gold-700 font-bold"><span>صفحة ${(item.id * 2) - 1}</span><span>بطاقة الرمز</span></div>
+                `;
+                leftPageContent.innerHTML = `
+                    <div class="w-full flex justify-between px-1 border-b border-gold-600/30 pb-1"><span class="text-xs font-extrabold text-wood-900">شرح الرمز ودلالته</span><span class="text-[10px] font-bold text-gold-700">#${item.id}</span></div>
+                    <div class="my-auto overflow-y-auto custom-scroll px-1 py-1.5 space-y-2 text-right w-full">
+                        <div class="bg-parchment-light/90 p-2 rounded-xl border border-gold-600/25">
+                            <h3 class="text-[11px] sm:text-xs font-extrabold text-gold-700 mb-0.5">${item.subtitle}</h3>
+                            <p class="text-[11px] sm:text-xs text-wood-900 leading-relaxed font-medium">${item.summary}</p>
+                        </div>
+                        <div>
+                            <h4 class="text-[11px] font-extrabold text-red-900 mb-0.5">• المخاطر المحتملة:</h4>
+                            <ul class="space-y-0.5 text-[10px] sm:text-[11px] text-wood-800 pr-3 list-disc">${item.hazards.map(h => `<li>${h}</li>`).join('')}</ul>
+                        </div>
+                        <div>
+                            <h4 class="text-[11px] font-extrabold text-emerald-900 mb-0.5">• إرشادات السلامة:</h4>
+                            <ul class="space-y-0.5 text-[10px] sm:text-[11px] text-wood-800 pr-3 list-disc">${item.precautions.map(p => `<li>${p}</li>`).join('')}</ul>
+                        </div>
+                    </div>
+                    <div class="w-full flex justify-between px-2 pt-1 border-t border-gold-600/20 text-[10px] text-gold-700 font-bold"><span>دليل السلامة</span><span>صفحة ${item.id * 2}</span></div>
+                `;
+            }
+        }
+
+        function triggerBookFlip(direction, callback) {
+            if (bookIsFlipping) return;
+            bookIsFlipping = true;
+            playBookFlipSound();
+            const flippingLeaf = document.getElementById('bookFlippingLeaf');
+            flippingLeaf.classList.remove('hidden', 'left-0', 'right-0', 'animate-flip-next', 'animate-flip-prev');
+            if (direction === 'next') flippingLeaf.classList.add('left-0', 'animate-flip-next');
+            else flippingLeaf.classList.add('right-0', 'animate-flip-prev');
+            setTimeout(callback, 250);
+            setTimeout(() => {
+                flippingLeaf.classList.add('hidden');
+                bookIsFlipping = false;
+            }, 550);
+        }
+
+        function bookNextPage() {
+            if (bookCurrentPage < bookTotalPages && !bookIsFlipping) {
+                triggerBookFlip('next', () => { bookCurrentPage++; renderBookSpread(bookCurrentPage); });
+            }
+        }
+
+        function bookPrevPage() {
+            if (bookCurrentPage > 0 && !bookIsFlipping) {
+                triggerBookFlip('prev', () => { bookCurrentPage--; renderBookSpread(bookCurrentPage); });
+            }
+        }
+
+        function bookGoToPage(p) {
+            document.getElementById('bookIndexModal').classList.add('hidden');
+            if (p === bookCurrentPage || bookIsFlipping) return;
+            triggerBookFlip(p > bookCurrentPage ? 'next' : 'prev', () => { bookCurrentPage = p; renderBookSpread(bookCurrentPage); });
+        }
+
+        function toggleBookIndexModal() {
+            document.getElementById('bookIndexModal').classList.toggle('hidden');
+        }
+
+        function initInteractiveBook() {
+            const indexContainer = document.getElementById('bookIndexListContainer');
+            if (indexContainer) {
+                const categories = [...new Set(LAB_SYMBOLS.map(s => s.category))];
+                indexContainer.innerHTML = categories.map(cat => {
+                    const items = LAB_SYMBOLS.filter(s => s.category === cat);
+                    return `<div class="bg-parchment-light rounded-xl p-2.5 border border-gold-600/30">
+                        <h4 class="text-xs sm:text-sm font-extrabold text-wood-900 mb-2">${cat}</h4>
+                        <div class="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                            ${items.map(sym => `<button type="button" onclick="bookGoToPage(${sym.id})" class="flex flex-col items-center p-1.5 rounded-lg bg-white hover:bg-gold-300/30 border border-gold-600/25 text-center transition">
+                                <div class="w-10 h-10 mb-1">${sym.svg}</div>
+                                <span class="text-[10px] font-bold text-wood-900 line-clamp-1">${sym.title}</span>
+                            </button>`).join('')}
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+
+            const bookContainer = document.getElementById('bookContainer');
+            if (bookContainer) {
+                let startX = 0, startY = 0;
+                bookContainer.addEventListener('touchstart', e => {
+                    startX = e.touches[0].clientX;
+                    startY = e.touches[0].clientY;
+                }, { passive: true });
+                bookContainer.addEventListener('touchend', e => {
+                    const dx = e.changedTouches[0].clientX - startX;
+                    const dy = e.changedTouches[0].clientY - startY;
+                    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+                        if (dx > 0) bookNextPage();
+                        else bookPrevPage();
+                    }
+                }, { passive: true });
+            }
+
+            renderBookSpread(0);
+        }
+
+        /* -------------------- 1. نظام التنقل بين الصفحات الست -------------------- */
+        let currentPageIndex = 1;
+        const totalSitePages = 6;
+
+        function changePage(delta) {
+            const target = currentPageIndex + delta;
+            if (target < 1 || target > totalSitePages) return;
+
+            document.getElementById(`page-${currentPageIndex}`).classList.add('page-hidden');
+            currentPageIndex = target;
+            document.getElementById(`page-${currentPageIndex}`).classList.remove('page-hidden');
+
+            document.getElementById('currentPageNum').textContent = currentPageIndex;
+            document.getElementById('btnPrevPage').disabled = (currentPageIndex === 1);
+            document.getElementById('btnNextPage').disabled = (currentPageIndex === totalSitePages);
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* -------------------- 2. التحكم في الفيديوهات (تشغيل/إيقاف + ملء الشاشة) -------------------- */
+        function toggleVideoPlay(iframeId, fileId, btn) {
+            const iframe = document.getElementById(iframeId);
+            if (!iframe) return;
+            const isPlaying = btn.getAttribute('data-playing') === 'true';
+
+            if (!isPlaying) {
+                iframe.src = `https://drive.google.com/file/d/${fileId}/preview?autoplay=1`;
+                btn.setAttribute('data-playing', 'true');
+                btn.innerHTML = '<span>⏸️</span><span>إيقاف الفيديو</span>';
+                btn.classList.remove('bg-brand-orange', 'hover:bg-brand-orangeDark');
+                btn.classList.add('bg-rose-600', 'hover:bg-rose-700');
+            } else {
+                iframe.src = `https://drive.google.com/file/d/${fileId}/preview`;
+                btn.setAttribute('data-playing', 'false');
+                btn.innerHTML = '<span>▶️</span><span>تشغيل الفيديو</span>';
+                btn.classList.remove('bg-rose-600', 'hover:bg-rose-700');
+                btn.classList.add('bg-brand-orange', 'hover:bg-brand-orangeDark');
+            }
+        }
+
+        function requestVideoFullscreen(wrapperId) {
+            const wrapper = document.getElementById(wrapperId);
+            if (!wrapper) return;
+            if (wrapper.requestFullscreen) {
+                wrapper.requestFullscreen();
+            } else if (wrapper.webkitRequestFullscreen) {
+                wrapper.webkitRequestFullscreen();
+            } else if (wrapper.msRequestFullscreen) {
+                wrapper.msRequestFullscreen();
+            }
+        }
+
+        /* -------------------- 3. تكبير الصور في نافذة منبثقة -------------------- */
+        function openZoomModal(src, title) {
+            document.getElementById('zoomModalImg').src = src;
+            document.getElementById('zoomModalTitle').textContent = title || 'معاينة الصورة';
+            document.getElementById('zoomModal').classList.remove('hidden');
+        }
+
+        function closeZoomModal() {
+            document.getElementById('zoomModal').classList.add('hidden');
+        }
+
+        /* -------------------- 4. الاستبيان القبلي والبعدي والمقارنة -------------------- */
+        let preSurveyAverage = null;
+
+        function submitPreSurvey(e) {
+            e.preventDefault();
+            const v1 = Number(document.querySelector('input[name="pre1"]:checked').value);
+            const v2 = Number(document.querySelector('input[name="pre2"]:checked').value);
+            const v3 = Number(document.querySelector('input[name="pre3"]:checked').value);
+            preSurveyAverage = Math.round(((v1 + v2 + v3) / 9) * 100);
+            const res = document.getElementById('preSurveyResult');
+            res.classList.remove('hidden');
+            res.textContent = `✅ تم تسجيل إجاباتك في الاستبيان القبلي بنجاح! (نسبة المعرفة القبلية: ${preSurveyAverage}%)`;
+        }
+
+        function submitPostSurvey(e) {
+            e.preventDefault();
+            const v1 = Number(document.querySelector('input[name="post1"]:checked').value);
+            const v2 = Number(document.querySelector('input[name="post2"]:checked').value);
+            const v3 = Number(document.querySelector('input[name="post3"]:checked').value);
+            const postAvg = Math.round(((v1 + v2 + v3) / 9) * 100);
+            const res = document.getElementById('postSurveyResult');
+            res.classList.remove('hidden');
+
+            if (preSurveyAverage !== null) {
+                const diff = postAvg - preSurveyAverage;
+                res.innerHTML = `
+                    <div>🎉 شكراً لإتمام الاستبيان البعدي!</div>
+                    <div>• مستوى المعرفة القبلي: ${preSurveyAverage}% | مستوى الإتقان البعدي: ${postAvg}%</div>
+                    <div class="text-emerald-700">${diff >= 0 ? `📈 نسبة التحسن والتقدم المكتسب: +${diff}%` : '🌟 أحسنتِ! استمري في ممارسة مهارات المختبر.'}</div>
+                `;
+            } else {
+                res.innerHTML = `
+                    <div>🎉 شكراً لإتمام الاستبيان البعدي!</div>
+                    <div>• مستوى الإتقان البعدي المحقق: ${postAvg}%</div>
+                `;
+            }
+        }
+
+        /* -------------------- 5. إنجازات الطالبات الثمانية (الصفحة الثانية) -------------------- */
+        const STUDENT_VIDEOS = [
+            { num: 1, id: "1VamMPFRU5R0C84evCqUpxqd5d3C2xbs5", title: "مخاطر المواد الكيميائية", students: "أسماء الطالبات: آية عبد العظيم، رغد محمد زنيم الحبابي، رشا يزيد" },
+            { num: 2, id: "13WDd6ssuzGChV6ZVb2fWvyZGYtgvwqsR", title: "أهمية المختبر وإرشادات السلامة", students: "أسماء الطالبات: هاجر رشدي، جنى حريب، أميرة، ملك، رند المالكي" },
+            { num: 3, id: "1W1avBKSpmFmu222-PyoXK63z63L7l3Ko", title: "الأمن والسلامة", students: "أسماء الطالبات: فرح العبيدي، دالي سعد الزهراني، ونورة بلال" },
+            { num: 4, id: "1RMlFzZuRRvVdt2EMcGRafU83KF_Z3fE6", title: "التحنيط", students: "أسماء الطالبات: وتين باحسن، وسم العصيمي، حور المالكي، جوري سندي، ودلال العطافي" },
+            { num: 5, id: "1yGDWwv5jYvK61dI7mjibLHfjNOWyxvR5", title: "السلامة في المختبر", students: "أسماء الطالبات: في الحارثي، مرام محمود، نوف عنتر، هاجر محمد" },
+            { num: 6, id: "18mJcb-pGSjQI2WJuieObYsD16M_UV8Eq", title: "الألكانات", students: "أسماء الطالبات: جنى الحارثي، ميار الحارثي" },
+            { num: 7, id: "1CWGK0D2aYUeWtz1lyqemFOLLBjNj6FDP", title: "تحولات الطاقة", students: "اسم الطالبة: أميرة محمد زنيم الحبابي" },
+            { num: 8, id: "1z1mGiWdztrOuouy1KnjOm1dxk0j-GTDE", title: "التغير في الحرارة", students: "اسم الطالبة: جنى الذبياني" }
+        ];
+
+        function renderStudentAchievements() {
+            const container = document.getElementById('studentVideosContainer');
+            if (!container) return;
+            container.innerHTML = STUDENT_VIDEOS.map(v => `
+                <article class="bg-white rounded-3xl shadow-lg border-2 border-brand-blue/20 p-4 sm:p-6 space-y-4">
+                    <div id="vid-wrap-st-${v.num}" class="video-wrapper border border-slate-200">
+                        <iframe 
+                            id="vid-iframe-st-${v.num}"
+                            src="https://drive.google.com/file/d/${v.id}/preview" 
+                            allow="autoplay; fullscreen" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button onclick="toggleVideoPlay('vid-iframe-st-${v.num}', '${v.id}', this)" data-playing="false" class="px-5 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeDark text-white font-extrabold text-xs sm:text-sm shadow transition flex items-center gap-2">
+                            <span>▶️</span>
+                            <span>تشغيل الفيديو</span>
+                        </button>
+                        <button onclick="requestVideoFullscreen('vid-wrap-st-${v.num}')" class="px-5 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueLight text-white font-extrabold text-xs sm:text-sm shadow transition flex items-center gap-2">
+                            <span>⛶</span>
+                            <span>ملء الشاشة</span>
+                        </button>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-brand-cream border-r-4 border-brand-teal text-right space-y-1">
+                        <h3 class="text-lg sm:text-xl font-black text-brand-blue">${v.num}. ${v.title}</h3>
+                        <p class="text-sm sm:text-base font-bold text-slate-700">${v.students}</p>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        /* -------------------- 6. الأنشطة التفاعلية لمحاور الورشة -------------------- */
+        function checkAxisQuiz(containerId, isCorrect, btn) {
+            const box = document.getElementById(containerId);
+            const feedback = box.querySelector('.quiz-feedback');
+            const buttons = box.querySelectorAll('button');
+            buttons.forEach(b => {
+                b.classList.remove('bg-emerald-100', 'border-emerald-600', 'text-emerald-900', 'bg-rose-100', 'border-rose-600', 'text-rose-900');
+            });
+
+            feedback.classList.remove('hidden', 'text-emerald-700', 'text-rose-700');
+            if (isCorrect) {
+                btn.classList.add('bg-emerald-100', 'border-emerald-600', 'text-emerald-900');
+                feedback.classList.add('text-emerald-700');
+                feedback.textContent = '🌟 إجابة صحيحة! أحسنتِ يا مستكشفة المختبر.';
+            } else {
+                btn.classList.add('bg-rose-100', 'border-rose-600', 'text-rose-900');
+                feedback.classList.add('text-rose-700');
+                feedback.textContent = '⚠️ إجابة غير دقيقة، حاولي اختيار الإجابة الصحيحة.';
+            }
+        }
+
+        /* -------------------- 7. أدوات المختبر + معرض الصور + استراتيجيات التعلم (الصفحة الرابعة) -------------------- */
+        const LAB_TOOLS = [
+            { name: "المغناطيس", desc: "أدوات مغناطيسية بأشكال متعددة (قضيب، حدوة فرس، إبرة بوصلة) لدراسة المجالات المغناطيسية وخطوط القوى والتجاذب والتنافر.", img: "1sDQadqIqAaCl1ypLyDA3OLTrxx0_Njct" },
+            { name: "الأدوات الزجاجية", desc: "كؤوس زجاجية، دوارق مخروطية، أنابيب اختبار، ومخابير مدرجة مصنوعة من زجاج البيركس المقاوم للحرارة لقياس وخلط المحاليل بدقة.", img: "14EUrEd0C9Es6mLnhP4Zz_ycC57paQiJ9" },
+            { name: "أدوات الكهرباء", desc: "مصادر جهد، أسلاك توصيل، مقاومات، وأجهزة الأميتر والفولتميتر لبناء الدوائر الكهربائية وقياس التيار وفرق الجهد.", img: "1c-wA2lDJubIDmQ8z9SRsH_4ScWejwmEt" },
+            { name: "أدوات الضوء", desc: "عدسات محدبة ومقعرة، مرايا، ومناشير زجاجية لدراسة انعكاس وانكسار الضوء وتحليل الطيف المرئي.", img: "1oOI-VeVdm_2P1ypn6vHg1WGDf7IOJhy3" },
+            { name: "أدوات الصوت", desc: "شوكات رنانة وصناديق رنين لدراسة الموجات الصوتية والتردد والاهتزازات وانتقال الصوت في الأوساط المختلفة.", img: "1UJzwTmsUE3xCPn6EIw2xmu_h-3sp_BLY" },
+            { name: "أدوات الحرارة", desc: "موازين حرارة (ترمومترات)، مواقد تسخين، ومسعرات حرارية لقياس درجات الحرارة ودراسة انتقال الطاقة الحرارية.", img: "1S-O_m7B4tlcfKJowF1TZpgLbpkiJj9C_" },
+            { name: "عينات الكائنات الحية", desc: "نماذج تشريحية وعينات محفوظة وشرائح مجهرية جاهزة لدراسة تركيب الكائنات الحية وأجهزتها الحيوية.", img: "1VOu6zumsucuS9gtkvJbBgjppu_jzXejr" }
+        ];
+
+        const GALLERY_PHOTOS = [
+            "1THaZt-NgqjMkmraBb8oGuWWKCvzjrm_n",
+            "1qxxMv-bJxMw4TjLCSgjSU2lsNLpROgge",
+            "1Kfb3Hx_nAyAC285w6attQ2LHjAaP6qnS",
+            "1R4Q_1FyqSAkLZ50MVcsK4bpHvn6qmmQT",
+            "15e-KfNooI5VS_29nmAjVCjlJzfkS2r-8",
+            "1FRwTGqhNXx4TSJ-21kevHGN78YlUPkxU",
+            "1QDXve32mRkslsAJCZ5FF3ZXlmPAeBISW",
+            "1jzNF79-zojqLjVqZ_y3DxWcop1zoH8nZ",
+            "11Hz4_eSlWGT3QAVVr7JAHs4WEmkYqaVW"
+        ];
+
+        const LEARNING_STRATEGIES = [
+            { num: 1, icon: "🧪", title: "التعلم بالتجربة", desc: "تنفيذ التجارب عملياً لملاحظة الظواهر العلمية مباشرة واستنتاج القوانين.", example: "مثال: تجربة الكشف عن الأحماض والقواعد باستخدام ورق تباع الشمس." },
+            { num: 2, icon: "🔎", title: "الاستقصاء العلمي", desc: "طرح سؤال علمي، ووضع فرضيات، وإجراء تجربة مضبوطة للتحقق من صحتها.", example: "مثال: هل تؤثر درجة الحرارة في سرعة ذوبان الملح في الماء؟" },
+            { num: 3, icon: "👥", title: "التعلم التعاوني", desc: "تقسيم الطالبات إلى مجموعات عمل متكاملة الأدوار لتنفيذ التجارب ومناقشة النتائج.", example: "مثال: تنفيذ تجربة علمية جماعية وتوزيع مهام القياس والتسجيل." },
+            { num: 4, icon: "💻", title: "المختبر الافتراضي", desc: "استخدام المحاكاة الرقمية التفاعلية لتنفيذ التجارب الخطرة أو الدقيقة بأمان.", example: "مثال: محاكاة التفاعلات الكيميائية وبناء الدوائر الكهربائية رقمياً." },
+            { num: 5, icon: "🧩", title: "حل المشكلات", desc: "تقديم مشكلة علمية واقعية والبحث عن حلول ابتكارية باستخدام أدوات المختبر.", example: "مثال: كيف نعالج تلوث عينة ماء وننقيها من الشوائب؟" },
+            { num: 6, icon: "💡", title: "التعلم بالمشروعات", desc: "تكليف الطالبات بإنتاج مشروع علمي تطبيقي يربط المفاهيم المدرسية بالحياة.", example: "مثال: تصميم نموذج عملي لتنقية المياه أو توليد الطاقة النظيفة." },
+            { num: 7, icon: "🏆", title: "التعلم باللعب والتحدي", desc: "توظيف المسابقات والألغاز العلمية التفاعلية لتعزيز الدافعية وسرعة البديهة.", example: "مثال: تحدي التعرف السريع على الأدوات ورموز السلامة." },
+            { num: 8, icon: "⭐", title: "استراتيجيات إضافية مميزة", desc: "تطبيق استراتيجيات التفكير النشط: العصف الذهني العلمي، التعلم بالاكتشاف، فكر - زاوج - شارك، التعلم القائم على STEAM، الصف المقلوب، والاستقصاء الموجه.", example: "مثال: دمج العلوم والتقنية والهندسة والرياضيات (STEAM) في تصميم تجربة متكاملة." }
+        ];
+
+        function renderToolsAndGalleryAndStrategies() {
+            const toolsGrid = document.getElementById('labToolsGrid');
+            if (toolsGrid) {
+                toolsGrid.innerHTML = LAB_TOOLS.map(t => `
+                    <div class="bg-white rounded-3xl shadow-md border-2 border-brand-blue/15 overflow-hidden flex flex-col justify-between hover:shadow-xl transition">
+                        <div class="relative h-48 bg-brand-cream p-3 flex items-center justify-center border-b border-slate-100">
+                            <img src="https://drive.google.com/thumbnail?id=${t.img}&sz=w1200" alt="${t.name}" class="max-h-full max-w-full object-contain rounded-xl cursor-pointer" onclick="openZoomModal(this.src, '${t.name}')" onerror="this.src='https://placehold.co/400x300/1E3A8A/FFFFFF?text=${encodeURIComponent(t.name)}'">
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+                            <div>
+                                <h3 class="text-lg font-black text-brand-blue mb-1">${t.name}</h3>
+                                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">${t.desc}</p>
+                            </div>
+                            <button onclick="openZoomModal('https://drive.google.com/thumbnail?id=${t.img}&sz=w1200', '${t.name}')" class="w-full py-2 rounded-xl bg-brand-teal/15 hover:bg-brand-teal text-brand-tealDark hover:text-white font-extrabold text-xs transition">
+                                🔍 معاينة الصورة
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const galleryGrid = document.getElementById('labGalleryGrid');
+            if (galleryGrid) {
+                galleryGrid.innerHTML = GALLERY_PHOTOS.map((id, idx) => `
+                    <div class="group relative rounded-2xl overflow-hidden bg-brand-cream border border-slate-200 aspect-square shadow-sm">
+                        <img src="https://drive.google.com/thumbnail?id=${id}&sz=w1200" alt="تجارب مختبر الثانوية ٣١ - ${idx + 1}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 cursor-pointer" onclick="openZoomModal(this.src, 'تجارب وأدوات من مختبر الثانوية ٣١ (${idx + 1})')" onerror="this.src='https://placehold.co/400x400/14B8A6/FFFFFF?text=مختبر+الثانوية+٣١'">
+                        <button onclick="openZoomModal('https://drive.google.com/thumbnail?id=${id}&sz=w1200', 'تجارب وأدوات من مختبر الثانوية ٣١ (${idx + 1})')" class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-brand-blue/90 text-white text-xs font-bold shadow">
+                            🔍 تكبير
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            const stratGrid = document.getElementById('strategiesGrid');
+            if (stratGrid) {
+                stratGrid.innerHTML = LEARNING_STRATEGIES.map(s => `
+                    <div onclick="toggleStrategyCard(${s.num})" class="cursor-pointer bg-white rounded-2xl shadow-md border-2 border-brand-orange/30 hover:border-brand-orange p-4 sm:p-5 transition space-y-2">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-xl bg-brand-blue text-white flex items-center justify-center text-xl font-bold">${s.icon}</span>
+                                <h4 class="text-base sm:text-lg font-extrabold text-brand-blue">${s.num}. ${s.title}</h4>
+                            </div>
+                            <span id="strat-arrow-${s.num}" class="text-brand-orangeDark font-black text-sm">▼ عرض</span>
+                        </div>
+                        <div id="strat-body-${s.num}" class="hidden pt-2 border-t border-slate-100 space-y-2 text-xs sm:text-sm">
+                            <p class="text-slate-700 font-medium leading-relaxed">${s.desc}</p>
+                            <div class="p-2.5 rounded-xl bg-brand-cream text-brand-tealDark font-bold border border-brand-teal/25">
+                                ${s.example}
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleStrategyCard(num) {
+            const body = document.getElementById(`strat-body-${num}`);
+            const arrow = document.getElementById(`strat-arrow-${num}`);
+            const isHidden = body.classList.contains('hidden');
+            body.classList.toggle('hidden');
+            arrow.textContent = isHidden ? '▲ إخفاء' : '▼ عرض';
+        }
+
+        /* -------------------- 8. ألعاب الذكاء الثلاث (Lap Games) بمؤقت 30 ثانية ومؤثرات صوتية -------------------- */
+        const GAMES_DATA = {
+            physics: {
+                title: "⚡ تحدي الفيزياء السريع",
+                color: "from-brand-blue to-indigo-700",
+                questions: [
+                    { q: "ما الجهاز المستخدم لقياس شدة التيار الكهربائي؟", opts: ["الأميتر", "الفولتميتر", "الترمومتر"], ans: 0 },
+                    { q: "الأقطاب المغناطيسية المتشابهة ماذا يحدث بينها؟", opts: ["تتجاذب", "تتنافر", "تختفي"], ans: 1 },
+                    { q: "أداة زجاجية تحلل الضوء الأبيض إلى ألوان الطيف السبعة:", opts: ["المنشور الزجاجي", "المرآة المستوية", "الكأس المدرج"], ans: 0 },
+                    { q: "وحدة قياس القوة في النظام الدولي هي:", opts: ["الجول", "النيوتن", "الواط"], ans: 1 },
+                    { q: "الأداة المستخدمة لإنتاج تردد صوتي ثابت في المختبر:", opts: ["الشوكة الرنانة", "المسعر الحراري", "المخبار المدرج"], ans: 0 }
+                ]
+            },
+            chemistry: {
+                title: "🧪 تحدي الكيمياء السريع",
+                color: "from-brand-orange to-amber-600",
+                questions: [
+                    { q: "عند تخفيف حمض مركز بالماء، ماذا نضيف أولاً؟", opts: ["الماء إلى الحمض", "الحمض إلى الماء ببطء", "نخلطهما دفعة واحدة"], ans: 1 },
+                    { q: "رمز الجمجمة والعظمتين المتقاطعتين يدل على مادة:", opts: ["سامة جداً", "مؤكسدة", "مشعة"], ans: 0 },
+                    { q: "المحاليل التي تُزرّق ورقة تباع الشمس الحمراء هي:", opts: ["الأحماض", "القواعد", "الأملاح المتعادلة"], ans: 1 },
+                    { q: "أداة زجاجية مخروطية الشكل تُستخدم في المعايرة:", opts: ["دورق إرلنماير", "الماصة", "الجفنة"], ans: 0 },
+                    { q: "رمز اللهب فوق دائرة يدل على أن المادة:", opts: ["مؤكسدة", "غاز مضغوط", "سامة للبيئة"], ans: 0 }
+                ]
+            },
+            biology: {
+                title: "🧬 تحدي الأحياء السريع",
+                color: "from-brand-tealDark to-emerald-700",
+                questions: [
+                    { q: "ما الوحدة الأساسية لبناء جسم الكائن الحي؟", opts: ["الخلية", "النسيج", "العضو"], ans: 0 },
+                    { q: "الجهاز المستخدم لفحص الكائنات الدقيقة والشرائح:", opts: ["المجهر الضوئي", "البارومتر", "الأوميتر"], ans: 0 },
+                    { q: "الهدف من التحنيط العلمي للعينات في المختبر هو:", opts: ["حفظها من التحلل للدراسة", "تغيير حجمها", "تلوينها"], ans: 0 },
+                    { q: "العضية المسؤولة عن إنتاج الطاقة في الخلية:", opts: ["الميتوكوندريا", "الفجوة العصارية", "الجدار الخلوي"], ans: 0 },
+                    { q: "رمز الحلقات الثلاث المتداخلة على خلفية صفراء يدل على:", opts: ["خطر بيولوجي", "أشعة ليزر", "مخرج طوارئ"], ans: 0 }
+                ]
+            }
+        };
+
+        const gameStates = {};
+
+        function playGameTone(type) {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                if (type === 'correct') {
+                    osc.frequency.setValueAtTime(620, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(920, ctx.currentTime + 0.15);
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.16);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.12, ctx.currentTime);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.2);
+                } else {
+                    osc.frequency.setValueAtTime(440, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.12, ctx.currentTime);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.35);
+                }
+            } catch (e) {}
+        }
+
+        function renderGames() {
+            const container = document.getElementById('gamesContainer');
+            if (!container) return;
+            container.innerHTML = Object.keys(GAMES_DATA).map(key => {
+                const g = GAMES_DATA[key];
+                return `
+                    <div id="game-card-${key}" class="bg-white rounded-3xl shadow-lg border-2 border-slate-200 overflow-hidden">
+                        <div class="bg-gradient-to-l ${g.color} px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-lg sm:text-xl font-black">${g.title}</h3>
+                            <div class="flex items-center gap-3 text-xs sm:text-sm font-extrabold">
+                                <span class="px-3 py-1 rounded-full bg-black/25">⏱️ <span id="game-time-${key}">30</span> ث</span>
+                                <span class="px-3 py-1 rounded-full bg-white/25">⭐ <span id="game-score-${key}">0</span> نقطة</span>
+                            </div>
+                        </div>
+                        <div id="game-body-${key}" class="p-6 text-center space-y-4">
+                            <p class="text-sm sm:text-base text-slate-700 font-bold">أجيبي عن أكبر عدد من الأسئلة الصحيحة خلال 30 ثانية!</p>
+                            <button onclick="startQuickGame('${key}')" class="px-7 py-3 rounded-2xl bg-brand-orange hover:bg-brand-orangeDark text-white font-extrabold text-sm sm:text-base shadow-lg transition">
+                                🚀 ابدأ التحدي الآن
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function startQuickGame(key) {
+            if (gameStates[key] && gameStates[key].timer) clearInterval(gameStates[key].timer);
+            gameStates[key] = { timeLeft: 30, score: 0, qIdx: 0, timer: null };
+            document.getElementById(`game-time-${key}`).textContent = 30;
+            document.getElementById(`game-score-${key}`).textContent = 0;
+
+            showGameQuestion(key);
+            gameStates[key].timer = setInterval(() => {
+                gameStates[key].timeLeft--;
+                document.getElementById(`game-time-${key}`).textContent = gameStates[key].timeLeft;
+                if (gameStates[key].timeLeft <= 0) {
+                    clearInterval(gameStates[key].timer);
+                    playGameTone('end');
+                    finishQuickGame(key);
+                }
+            }, 1000);
+        }
+
+        function showGameQuestion(key) {
+            const state = gameStates[key];
+            const list = GAMES_DATA[key].questions;
+            const qObj = list[state.qIdx % list.length];
+            const body = document.getElementById(`game-body-${key}`);
+            body.innerHTML = `
+                <div class="text-right space-y-3">
+                    <div class="text-base sm:text-lg font-extrabold text-brand-blue">${qObj.q}</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        ${qObj.opts.map((opt, i) => `
+                            <button onclick="answerQuickGame('${key}', ${i === qObj.ans})" class="p-3 rounded-xl bg-brand-cream hover:bg-brand-blue hover:text-white border border-brand-blue/25 font-bold text-sm transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function answerQuickGame(key, isCorrect) {
+            const state = gameStates[key];
+            if (!state || state.timeLeft <= 0) return;
+            if (isCorrect) {
+                state.score += 10;
+                playGameTone('correct');
+            } else {
+                playGameTone('wrong');
+            }
+            document.getElementById(`game-score-${key}`).textContent = state.score;
+            state.qIdx++;
+            showGameQuestion(key);
+        }
+
+        function finishQuickGame(key) {
+            const state = gameStates[key];
+            const body = document.getElementById(`game-body-${key}`);
+            body.innerHTML = `
+                <div class="space-y-3 py-2">
+                    <div class="text-2xl font-black text-brand-blue">انتهى الوقت! ⏱️</div>
+                    <div class="text-lg font-extrabold text-brand-tealDark">مجموع نقاطك: ${state.score} نقطة</div>
+                    <button onclick="startQuickGame('${key}')" class="px-6 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueLight text-white font-extrabold text-sm shadow transition">
+                        🔄 إعادة اللعب
+                    </button>
+                </div>
+            `;
+        }
+
+        /* -------------------- 9. مرشد المختبر الافتراضي الذكي (يعمل فوراً بدون أي مفتاح API) -------------------- */
+        const MENTOR_KNOWLEDGE = [
+            { keys: ["السلام", "مرحبا", "اهلا", "هلا", "صباح", "مساء", "كيف حالك", "اخبارك", "شلونك"], reply: "أهلاً ومرحباً بكِ يا مبدعة! أنا بخير وسعيد بمساعدتك في ورشة مستكشفات المختبر. اسأليني عن أي تجربة، أداة مخبرية، أو قاعدة سلامة!" },
+            { keys: ["حمض", "احماض", "تخفيف", "انسكاب"], reply: "عند تخفيف الأحماض المركزة نُضيف الحمض إلى الماء ببطء مع التحريك (وليس العكس). وعند انسكاب حمض على الجلد أو العين نغسل المكان بالماء الجاري لمدة 15 دقيقة فوراً ونبلغ المعلمة." },
+            { keys: ["تحنيط", "حفظ", "عينات"], reply: "التحنيط العلمي هو حفظ الكائنات الحية بمواد حافظة معتمدة لمنع تحلل أنسجتها ودراسة تركيبها التشريحي بأمان في المختبر." },
+            { keys: ["زجاج", "زجاجية", "دورق", "انبوب", "مخبار"], reply: "تشمل الأدوات الزجاجية: الكؤوس الزجاجية، الدوارق المخروطية، أنابيب الاختبار، والمخابير المدرجة؛ وهي مصنوعة من زجاج البيركس المقاوم للحرارة." },
+            { keys: ["سلامة", "وقاية", "قواعد", "معطف", "نظارات", "قفازات"], reply: "قواعد السلامة الأساسية: ارتداء المعطف المختبري مغلق الأزرار، نظارات السلامة، القفازات، منع الأكل والشرب تماماً، وعدم لمس أو شم المواد دون إذن." },
+            { keys: ["طوارئ", "حريق", "طفاية", "دش"], reply: "في الطوارئ: نحافظ على الهدوء، نبلغ المعلمة فوراً، نستخدم دش الطوارئ أو مغسلة العيون عند التلامس الكيميائي، ونخلي المكان عبر مخرج الطوارئ عند اللزوم." },
+            { keys: ["فيزياء", "مغناطيس", "كهرباء", "ضوء", "صوت", "حرارة"], reply: "في مختبر الفيزياء نستخدم المغناطيس لدراسة المجالات، والأميتر والفولتميتر للدوائر الكهربائية، والعدسات والمناشير للضوء، والشوكة الرنانة للصوت، والترمومتر للحرارة." },
+            { keys: ["كيمياء", "رمز", "رموز", "تحذير", "الكانات"], reply: "رموز التحذير الكيميائية (GHS) تنبهنا لخطورة المادة مثل: سامة، قابلة للاشتعال، آكلة، أو مؤكسدة، ويجب قراءتها قبل فتح أي عبوة." },
+            { keys: ["احياء", "مجهر", "خلية"], reply: "في مختبر الأحياء نستخدم المجهر الضوئي لفحص الخلايا والأنسجة والشرائح المجهرية والعينات المحفوظة." },
+            { keys: ["ورشة", "هدى", "عبير", "الثانوية"], reply: "ورشة عمل (مستكشفات المختبر) من تنفيذ محضرة المختبر أ. هدى علي الزهراني وبقيادة مديرة المدرسة أ. عبير العبادي في الثانوية ٣١ بالطائف." }
+        ];
+
+        function getSmartMentorReply(question) {
+            const clean = question.trim().toLowerCase();
+            for (const item of MENTOR_KNOWLEDGE) {
+                if (item.keys.some(k => clean.includes(k))) {
+                    return item.reply;
+                }
+            }
+            return `سؤال جميل حول "${question}"! في مختبر العلوم نحرص دائماً على الملاحظة الدقيقة وقراءة بطاقة السلامة (SDS) واستخدام الأداة المناسبة تحت إشراف المعلمة. يمكنكِ سؤالي عن الكيمياء أو الفيزياء أو الأحياء أو قواعد السلامة!`;
+        }
+
+        function handleMentorSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('mentorInput');
+            const text = input.value.trim();
+            if (!text) return;
+            askQuickQuestion(text);
+            input.value = '';
+        }
+
+        function askQuickQuestion(text) {
+            const box = document.getElementById('mentorChatBox');
+            const userBubble = document.createElement('div');
+            userBubble.className = 'p-3 rounded-2xl bg-brand-orange text-white font-bold mr-auto max-w-[85%] shadow';
+            userBubble.textContent = text;
+            box.appendChild(userBubble);
+
+            const replyBubble = document.createElement('div');
+            replyBubble.className = 'p-3 rounded-2xl bg-teal-900/85 border border-cyan-400/35 text-cyan-50 leading-relaxed ml-auto max-w-[90%] shadow';
+            replyBubble.textContent = getSmartMentorReply(text);
+            box.appendChild(replyBubble);
+
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function clearMentorChat() {
+            const box = document.getElementById('mentorChatBox');
+            box.innerHTML = `
+                <div class="p-3 rounded-2xl bg-teal-900/80 border border-cyan-400/30 text-cyan-50 leading-relaxed">
+                    تم مسح المحادثة. أهلاً بكِ مجدداً في <strong>مرشد المختبر الافتراضي</strong>! تفضلي بطرح سؤالك.
+                </div>
+            `;
+        }
+
+        /* -------------------- 10. القلوب الحمراء الصغيرة المتحركة داخل رسالة شكر المعلمات فقط -------------------- */
+        function initFloatingHearts() {
+            const layer = document.getElementById('heartsLayer');
+            if (!layer) return;
+            layer.innerHTML = '';
+            for (let i = 0; i < 26; i++) {
+                const heart = document.createElement('span');
+                heart.className = 'floating-heart';
+                heart.textContent = '❤️';
+                heart.style.left = `${Math.random() * 96}%`;
+                heart.style.fontSize = `${10 + Math.random() * 10}px`;
+                heart.style.animationDuration = `${4 + Math.random() * 5}s`;
+                heart.style.animationDelay = `${Math.random() * 5}s`;
+                layer.appendChild(heart);
+            }
+        }
+
+        /* -------------------- 11. شهادة الإتمام والتاريخ والطباعة والحفظ كصورة + التقييم بالنجوم -------------------- */
+        function setCertificateDates() {
+            const dateEl = document.getElementById('certDateDisplay');
+            if (!dateEl) return;
+            const now = new Date();
+            const hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+            const greg = new Intl.DateTimeFormat('ar-SA', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+            dateEl.textContent = `${hijri} الموافق ${greg}`;
+        }
+
+        function updateCertificateName(val) {
+            const display = document.getElementById('certTraineeNameDisplay');
+            display.textContent = val.trim() ? val.trim() : '[ اسم المتدرب / ة ]';
+        }
+
+        function downloadCertificateImage() {
+            const nameVal = document.getElementById('traineeNameInput').value.trim() || 'متدربة متميزة';
+            const dateVal = document.getElementById('certDateDisplay').textContent;
+
+            const canvas = document.createElement('canvas');
+            canvas.width = 1400;
+            canvas.height = 980;
+            const ctx = canvas.getContext('2d');
+
+            // الخلفية الكريمية الفاخرة
+            ctx.fillStyle = '#FDF8F0';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // الإطار الذهبي الخارجي والأزرق الداخلي
+            ctx.strokeStyle = '#D97706';
+            ctx.lineWidth = 22;
+            ctx.strokeRect(30, 30, canvas.width - 60, canvas.height - 60);
+
+            ctx.strokeStyle = '#1E3A8A';
+            ctx.lineWidth = 6;
+            ctx.strokeRect(58, 58, canvas.width - 116, canvas.height - 116);
+
+            ctx.textAlign = 'center';
+            ctx.direction = 'rtl';
+
+            // أيقونة الكأس
+            ctx.font = '72px Tajawal, sans-serif';
+            ctx.fillText('🏆', canvas.width / 2, 165);
+
+            // اسم المدرسة
+            ctx.fillStyle = '#1E3A8A';
+            ctx.font = 'bold 38px Tajawal, sans-serif';
+            ctx.fillText('الثانوية ٣١ بالطائف', canvas.width / 2, 235);
+
+            // عنوان الشهادة
+            ctx.fillStyle = '#B45309';
+            ctx.font = 'bold 68px Amiri, serif';
+            ctx.fillText('شهادة إتمام', canvas.width / 2, 325);
+
+            // نص الشهادة
+            ctx.fillStyle = '#334155';
+            ctx.font = 'bold 34px Tajawal, sans-serif';
+            ctx.fillText('تشهد إدارة المدرسة بأن المتدرب/ة:', canvas.width / 2, 405);
+
+            // اسم المتدربة
+            ctx.fillStyle = '#1E3A8A';
+            ctx.font = 'bold 48px Tajawal, sans-serif';
+            ctx.fillText(nameVal, canvas.width / 2, 485);
+
+            // خط تحت الاسم
+            ctx.strokeStyle = '#D97706';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(380, 508);
+            ctx.lineTo(1020, 508);
+            ctx.stroke();
+
+            ctx.fillStyle = '#1E293B';
+            ctx.font = 'bold 32px Tajawal, sans-serif';
+            ctx.fillText('قد أتقن/ت بنجاح الورشة التدريبية التفاعلية "مستكشفات المختبر"', canvas.width / 2, 580);
+
+            ctx.fillStyle = '#0D9488';
+            ctx.font = 'bold 28px Tajawal, sans-serif';
+            ctx.fillText(`ومدتها ساعة واحدة بتاريخ: ${dateVal}`, canvas.width / 2, 640);
+
+            // التوقيعات
+            ctx.fillStyle = '#1E3A8A';
+            ctx.font = 'bold 30px Tajawal, sans-serif';
+            ctx.fillText('محضرة المختبر', 1020, 780);
+            ctx.fillText('أ. هدى علي الزهراني', 1020, 830);
+
+            ctx.fillText('مديرة المدرسة', 380, 780);
+            ctx.fillText('أ. عبير العبادي', 380, 830);
+
+            const link = document.createElement('a');
+            link.download = `شهادة-مستكشفات-المختبر-${nameVal}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        function rateWorkshop(stars) {
+            const btns = document.querySelectorAll('#starRatingContainer .star-btn');
+            btns.forEach((b, idx) => {
+                if (idx < stars) {
+                    b.classList.remove('text-slate-300');
+                    b.classList.add('text-amber-400');
+                } else {
+                    b.classList.remove('text-amber-400');
+                    b.classList.add('text-slate-300');
+                }
+            });
+            const fb = document.getElementById('ratingFeedback');
+            fb.classList.remove('hidden');
+            fb.textContent = `🌟 شكراً لكِ! تم تسجيل تقييمكِ للورشة (${stars} من 5 نجوم).`;
+        }
+
+        /* -------------------- 12. التهيئة الشاملة عند تحميل الصفحة -------------------- */
+        window.onload = function() {
+            initInteractiveBook();
+            renderStudentAchievements();
+            renderToolsAndGalleryAndStrategies();
+            renderGames();
+            initFloatingHearts();
+            setCertificateDates();
+        };
+    </script>
+</body>
+</html>
